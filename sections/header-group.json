@@ -13,10 +13,14 @@
   "sections": {
     "header": {
       "type": "header",
-      "settings": {}
+      "settings": {
+        "color_scheme": "light",
+        "shop_menu": "kc-shop",
+        "about_url": ""
+      }
     }
   },
   "order": [
     "header"
-  ],
+  ]
 }
