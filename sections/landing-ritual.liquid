@@ -333,12 +333,12 @@
   </div>
 
   {% # ───── NEWSLETTER (dark, pattern) ───── %}
-  <div class="kc-home__newsletter kc-home__pattern">
+  <div class="kc-home__newsletter kc-home__pattern" id="newsletter">
     <p class="kc-tag kc-tag--gold">{{ 'landing.newsletter.eyebrow' | t }}</p>
     <h2 class="kc-home__newsletter-title">{{ 'landing.newsletter.title' | t }}</h2>
     <p class="kc-home__newsletter-body">{{ 'landing.newsletter.body' | t }}</p>
 
-    {%- form 'customer', class: 'kc-home__newsletter-form' -%}
+    {%- form 'customer', id: 'kc-newsletter-form', class: 'kc-home__newsletter-form' -%}
       <input type="hidden" name="contact[tags]" value="newsletter">
       <input type="hidden" name="contact[accepts_marketing]" value="true">
       <label class="kc-sr" for="kc-newsletter-email">{{ 'landing.newsletter.placeholder' | t }}</label>
