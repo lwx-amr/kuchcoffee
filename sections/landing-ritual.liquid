@@ -156,14 +156,6 @@
      fb_prices: '$18|$24|$20',
      limit: section.settings.best_selling_count %}
 
-  {% render 'kc-product-row',
-     title: title_espresso_beans,
-     collection: section.settings.espresso_collection,
-     variant: 'warm',
-     fb_names: 'Dark Roast Espresso|Milk & Sugar Blend|Single Origin Shot',
-     fb_tags: '|Popular|',
-     fb_prices: '$20|$21|$28' %}
-
   {% if section.settings.show_single_origin %}
   {% render 'kc-product-row',
      title: title_single_origin,
@@ -189,6 +181,14 @@
      fb_names: 'Hazelnut Coffee|Vanilla Coffee|Caramel Coffee',
      fb_tags: 'Hazelnut|New|',
      fb_prices: '$20|$20|$21' %}
+
+  {% render 'kc-product-row',
+     title: title_espresso_beans,
+     collection: section.settings.espresso_collection,
+     variant: 'warm',
+     fb_names: 'Dark Roast Espresso|Milk & Sugar Blend|Single Origin Shot',
+     fb_tags: '|Popular|',
+     fb_prices: '$20|$21|$28' %}
 
   {% if section.settings.show_bundles %}
   {% # Bundles (dark ink, pattern, rail) %}

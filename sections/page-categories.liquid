@@ -21,26 +21,26 @@
 
   <div class="kc-categories__grid">
     {% render 'kc-category-tile',
-      collection: section.settings.espresso_collection,
-      handle: 'espresso-beans',
-      title: espresso_title,
-      subtitle: espresso_subtitle,
+      collection: section.settings.turkish_collection,
+      handle: 'turkish-coffee',
+      title: turkish_title,
+      subtitle: turkish_subtitle,
       show_subtitle: true,
       wide: true
     %}
 
     <div class="kc-categories__row">
       {% render 'kc-category-tile',
-        collection: section.settings.single_origin_collection,
-        handle: 'single-origin',
-        title: single_origin_title,
-        subtitle: single_origin_subtitle
+        collection: section.settings.flavored_coffee_collection,
+        handle: 'flavored-coffee',
+        title: flavored_coffee_title,
+        subtitle: flavored_coffee_subtitle
       %}
       {% render 'kc-category-tile',
-        collection: section.settings.turkish_collection,
-        handle: 'turkish-coffee',
-        title: turkish_title,
-        subtitle: turkish_subtitle
+        collection: section.settings.espresso_collection,
+        handle: 'espresso-beans',
+        title: espresso_title,
+        subtitle: espresso_subtitle
       %}
     </div>
 
@@ -60,10 +60,10 @@
     </div>
 
     {% render 'kc-category-tile',
-      collection: section.settings.flavored_coffee_collection,
-      handle: 'flavored-coffee',
-      title: flavored_coffee_title,
-      subtitle: flavored_coffee_subtitle,
+      collection: section.settings.single_origin_collection,
+      handle: 'single-origin',
+      title: single_origin_title,
+      subtitle: single_origin_subtitle,
       show_subtitle: true,
       wide: true
     %}
