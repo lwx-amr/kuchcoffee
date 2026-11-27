@@ -32,6 +32,16 @@
     <script src="{{ 'kc-favourites.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
+  <script>
+    window.kcMoneyFormat = {{ shop.money_format | json }};
+    window.Shopify = window.Shopify || {};
+    if (typeof window.Shopify.formatMoney !== 'function') {
+      window.Shopify.formatMoney = function (cents) {
+        var amount = (Number(cents) / 100).toFixed(2).replace(/\.00$/, '');
+        return window.kcMoneyFormat.replace(/\{\{\s*\w+\s*\}\}/, amount);
+      };
+    }
+  </script>
   </head>
 
   <body>

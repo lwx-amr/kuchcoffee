@@ -72,7 +72,7 @@
   function formatMoney(cents) {
     if (typeof cents !== 'number') return '';
     var dollars = (cents / 100).toFixed(2).replace(/\.00$/, '');
-    return '$' + dollars;
+    return window.kcMoneyFormat ? window.kcMoneyFormat.replace(/\{\{\s*\w+\s*\}\}/, dollars) : dollars;
   }
 
   function bootFavouritesPage() {

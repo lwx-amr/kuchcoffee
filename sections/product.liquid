@@ -80,8 +80,8 @@
         {% endif %}
       </div>
 
+      {% if product.media.size > 1 %}
       <div class="kc-product__thumbs">
-        {% if product.media.size > 0 %}
           {% for media in product.media limit: 4 %}
             <button
               type="button"
@@ -94,13 +94,8 @@
               {{ media | image_url: width: 320, height: 320, crop: 'center' | image_tag: class: 'kc-product__thumb-image', loading: 'lazy', sizes: '(max-width: 749px) 20vw, 120px', widths: '80,120,180,240,320', alt: media.alt | default: product.title }}
             </button>
           {% endfor %}
-        {% else %}
-          {% assign media_fallbacks = 'detail|packaging|in use|origin' | split: '|' %}
-          {% for label in media_fallbacks %}
-            <div class="kc-ph kc-product__thumb kc-product__thumb--placeholder">{{ label }}</div>
-          {% endfor %}
-        {% endif %}
       </div>
+      {% endif %}
     </div>
 
     <div class="kc-product__details">
@@ -114,10 +109,12 @@
 
       <h1 class="kc-product__title">{{ product.title }}</h1>
 
+      {% if product.metafields.custom.rating != blank %}
       <div class="kc-product__rating">
         <span class="kc-stars" aria-label="{{ rating_value }} stars">★★★★★</span>
         <span class="kc-product__rating-text">{{ rating_value }} · {{ review_count }}</span>
       </div>
+      {% endif %}
 
       {% form 'product', product, class: 'kc-product__form', data_product_form: '', novalidate: 'novalidate' %}
         <input type="hidden" name="id" value="{% if current_variant != blank %}{{ current_variant.id }}{% endif %}" data-variant-id>
@@ -196,18 +193,18 @@
 
         <div class="kc-product__price-wrap">
           {% if current_variant != blank and current_variant.compare_at_price > current_variant.price %}
-            <span class="kc-product__price-compare" data-compare-price>{{ current_variant.compare_at_price | money }}</span>
+            <span class="kc-product__price-compare" data-compare-price>{{ current_variant.compare_at_price | money_without_trailing_zeros }}</span>
           {% else %}
             <span class="kc-product__price-compare" data-compare-price hidden></span>
           {% endif %}
           <span class="kc-product__price" data-price>
             {% if current_variant != blank %}
-              {{ current_variant.price | money }}
+              {{ current_variant.price | money_without_trailing_zeros }}
             {% else %}
               {% if product.price_varies %}
-                {{ 'landing.ui.from_price' | t: price: product.price_min | money }}
+                {{ 'landing.ui.from_price' | t: price: product.price_min | money_without_trailing_zeros }}
               {% else %}
-                {{ product.price | money }}
+                {{ product.price | money_without_trailing_zeros }}
               {% endif %}
             {% endif %}
           </span>
@@ -317,7 +314,7 @@
                 {% endif %}
               </a>
               <a href="{{ related_product.url }}" class="kc-product__related-title">{{ related_product.title }}</a>
-              <div class="kc-product__related-price">{{ related_product.price | money }}</div>
+              <div class="kc-product__related-price">{{ related_product.price | money_without_trailing_zeros }}</div>
             </article>
           {% endif %}
         {% endfor %}
@@ -353,7 +350,8 @@
           return window.Shopify.formatMoney(cents);
         }
 
-        return `$${(cents / 100).toFixed(2).replace(/\.00$/, '')}`;
+        const amount = (cents / 100).toFixed(2).replace(/\.00$/, '');
+        return window.kcMoneyFormat ? window.kcMoneyFormat.replace(/\{\{\s*\w+\s*\}\}/, amount) : amount;
       };
 
       const updateThumbState = (mediaId) => {
