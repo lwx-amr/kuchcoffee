@@ -178,7 +178,7 @@
       "gallery_image": "[AR] Gallery image",
       "sale": "[AR] Sale",
       "sold_out": "[AR] Sold out",
-      "from_price": "[AR] From {{ price }}",
+      "from_price": "من {{ price }}",
       "starting_from": "[AR] Starting from"
     }
   },

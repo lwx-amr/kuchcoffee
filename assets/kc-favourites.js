@@ -145,7 +145,8 @@
           if (price) {
             var min = typeof p.price_min === 'number' ? p.price_min : p.price;
             var varies = typeof p.price_varies === 'boolean' ? p.price_varies : (p.price_min !== p.price_max);
-            price.textContent = varies ? ('From ' + formatMoney(min)) : formatMoney(p.price);
+            var fromLabel = grid.getAttribute('data-kc-from-label') || '__PRICE__';
+            price.textContent = varies ? fromLabel.replace('__PRICE__', formatMoney(min)) : formatMoney(p.price);
           }
 
           var btn = node.querySelector('[data-kc-fav]');

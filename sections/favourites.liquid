@@ -18,7 +18,7 @@
     <a href="{{ routes.all_products_collection_url }}" class="kc-favourites__continue">{{ 'favourites_page.continue' | t }}</a>
   </div>
 
-  <div class="kc-collection__grid kc-favourites__grid" data-favourites-grid hidden></div>
+  <div class="kc-collection__grid kc-favourites__grid" data-favourites-grid data-kc-from-label="{{ 'landing.ui.from_price' | t: price: '__PRICE__' | escape }}" hidden></div>
 
   <div class="kc-favourites__empty" data-favourites-empty>
     <svg class="kc-favourites__empty-icon" width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
