@@ -81,7 +81,7 @@
     else
       assign card_tag = ''
     endif
-    assign card_price_money = display_price | money
+    assign card_price_money = display_price | money_without_trailing_zeros
   else
     assign card_name = sample_name | default: 'Product'
     assign card_tag = sample_tag | default: ''

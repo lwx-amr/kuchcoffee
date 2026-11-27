@@ -13,6 +13,11 @@
     assign story_url = pages['about'].url | default: '/pages/about'
   endif
 %}
+<style>
+  .kc-pcard__foot { align-items: flex-end; }
+  .kc-pcard__price { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; line-height: 1.15; }
+  .kc-pcard__price-value { white-space: nowrap; }
+</style>
 
 <section class="kc-home">
   {% # ───── HERO ───── %}
@@ -575,14 +580,17 @@
   .kc-pcard__foot {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     gap: 6px;
     margin-top: 8px;
   }
   .kc-pcard__price {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+    align-items: flex-start;
+    gap: 1px;
     font-family: var(--font-mono--family);
     color: var(--color-ink);
   }
@@ -594,6 +602,7 @@
   .kc-pcard__price-value {
     font-size: 13px;
     font-weight: 700;
+    white-space: nowrap;
   }
   .kc-pcard__addform { margin: 0; }
   .kc-pcard__add {
