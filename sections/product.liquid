@@ -12,8 +12,6 @@
   assign grind_guide_raw = product.metafields.custom.grind_guide.value | default: product.metafields.custom.grind_guide
   assign story_text = product.metafields.custom.origin_story.value | default: product.metafields.custom.origin_story
   assign story_image = product.metafields.custom.origin_image.value | default: product.metafields.custom.origin_image
-  assign rating_value = product.metafields.custom.rating.value | default: product.metafields.custom.rating
-  assign review_count = product.metafields.custom.review_count.value | default: product.metafields.custom.review_count
 
   if breadcrumb_group == blank and related_collection == blank and product.collections != blank
     assign breadcrumb_group = product.collections.first
@@ -23,13 +21,6 @@
     assign related_collection = breadcrumb_group
   endif
 
-  if rating_value == blank
-    assign rating_value = '4.9'
-  endif
-
-  if review_count == blank
-    assign review_count = 42
-  endif
 
   if grind_guide_raw != blank
     assign grind_guide = grind_guide_raw | split: '|'
@@ -51,7 +42,18 @@
     assign product_requires_selection = true
   endif
 
-  assign review_blocks = section.blocks | where: 'type', 'review'
+  assign product_reviews = product.metafields.custom.reviews.value
+  assign review_count = 0
+  assign rating_sum = 0
+  for review in product_reviews
+    if review.text != blank
+      assign review_count = review_count | plus: 1
+      assign rating_sum = rating_sum | plus: review.stars
+    endif
+  endfor
+  if review_count > 0
+    assign rating_value = rating_sum | times: 1.0 | divided_by: review_count | round: 1
+  endif
 %}
 
 <section class="kc-product" data-section-id="{{ section.id }}" data-product-root>
@@ -109,7 +111,7 @@
 
       <h1 class="kc-product__title">{{ product.title }}</h1>
 
-      {% if product.metafields.custom.rating != blank %}
+      {% if review_count > 0 %}
       <div class="kc-product__rating">
         <span class="kc-stars" aria-label="{{ rating_value }} stars">★★★★★</span>
         <span class="kc-product__rating-text">{{ rating_value }} · {{ review_count }}</span>
@@ -262,39 +264,25 @@
     </div>
   </div>
 
+  {% if review_count > 0 %}
   <div class="kc-product__reviews">
     <div class="kc-product__section-head">
       <h2>{{ 'product_page.reviews_title' | t }}</h2>
-      <span class="kc-product__section-link">{{ 'product_page.write_review' | t }}</span>
     </div>
     <div class="kc-product__review-list">
-      {% if review_blocks.size > 0 %}
-        {% for block in review_blocks %}
-          <article class="kc-product__review" {{ block.shopify_attributes }}>
-            <div class="kc-product__review-top">
-              <span class="kc-product__review-name">{{ block.settings.author }}</span>
-              <span class="kc-stars" aria-label="{{ block.settings.stars }} stars">★★★★★</span>
-            </div>
-            <p class="kc-product__review-text">{{ block.settings.quote }}</p>
-          </article>
-        {% endfor %}
-      {% else %}
+      {% for review in product_reviews %}
+        {% assign review_stars = review.stars | default: 5 | at_most: 5 | at_least: 1 %}
         <article class="kc-product__review">
           <div class="kc-product__review-top">
-            <span class="kc-product__review-name">Ahmed K.</span>
-            <span class="kc-stars" aria-label="5 stars">★★★★★</span>
+            <span class="kc-product__review-name">{{ review.author | escape }}</span>
+            <span class="kc-stars" aria-label="{{ review_stars }} stars">{% for i in (1..review_stars) %}★{% endfor %}</span>
           </div>
-          <p class="kc-product__review-text">Best I’ve had outside of Istanbul.</p>
+          <p class="kc-product__review-text">{{ review.text | escape }}</p>
         </article>
-        <article class="kc-product__review">
-          <div class="kc-product__review-top">
-            <span class="kc-product__review-name">Sara M.</span>
-            <span class="kc-stars" aria-label="5 stars">★★★★★</span>
-          </div>
-          <p class="kc-product__review-text">Beautifully clean cup. Perfect for V60.</p>
-        </article>
-      {% endif %}
+      {% endfor %}
     </div>
+  </div>
+  {% endif %}
   </div>
 
   {% if related_collection != blank and related_collection.products_count > 0 %}
@@ -935,42 +923,11 @@
       "label": "Related products collection"
     }
   ],
-  "blocks": [
-    {
-      "type": "review",
-      "name": "Review",
-      "settings": [
-        {
-          "type": "text",
-          "id": "author",
-          "label": "Author",
-          "default": "Ahmed K."
-        },
-        {
-          "type": "range",
-          "id": "stars",
-          "min": 1,
-          "max": 5,
-          "step": 1,
-          "label": "Stars",
-          "default": 5
-        },
-        {
-          "type": "textarea",
-          "id": "quote",
-          "label": "Review",
-          "default": "Best I've had outside of Istanbul."
-        }
-      ]
-    }
-  ],
+  "blocks": [],
   "presets": [
     {
       "name": "t:general.product",
-      "blocks": [
-        { "type": "review" },
-        { "type": "review" }
-      ]
+      "blocks": []
     }
   ],
   "disabled_on": {
