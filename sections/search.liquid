@@ -49,7 +49,7 @@
                 <article class="kc-search__card">
                   <a href="{{ result.url }}" class="kc-search__media">
                     {% if result.featured_image != blank %}
-                      {{ result.featured_image | image_url: width: 640, height: 720, crop: 'center' | image_tag: class: 'kc-search__image', loading: 'lazy', sizes: '(max-width: 749px) 44vw, 240px', widths: '180,240,360,480,640', alt: result.featured_image.alt | default: result.title }}
+                      {{ result.featured_image | image_url: width: 900, height: 1012, crop: 'center' | image_tag: class: 'kc-search__image', loading: 'lazy', sizes: '(max-width: 749px) 50vw, 400px', widths: '240,360,480,640,800,900', alt: result.featured_image.alt | default: result.title }}
                     {% else %}
                       <div class="kc-ph kc-search__image">{{ 'search.product_image' | t }}</div>
                     {% endif %}

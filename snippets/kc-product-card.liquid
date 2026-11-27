@@ -101,12 +101,12 @@
   >
     {% if has_product and product.featured_image != blank %}
       {{ product.featured_image
-        | image_url: width: 480
+        | image_url: width: 1000
         | image_tag:
             class: 'kc-pcard__image',
             loading: 'lazy',
-            sizes: '(max-width: 749px) 30vw, 220px',
-            widths: '160,240,360,480',
+            sizes: '(max-width: 749px) 60vw, (max-width: 1199px) 34vw, 440px',
+            widths: '240,360,480,640,800,1000',
             alt: product.featured_image.alt | default: product.title
       }}
     {% else %}
