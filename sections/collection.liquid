@@ -116,7 +116,7 @@
             </svg>
           </button>
 
-          <a href="{{ product.url }}" class="kc-collection__title">{{ product.title }}</a>
+          <a href="{{ product.url }}" class="kc-collection__title" title="{{ product.title | escape }}">{{ product.title }}</a>
 
           <div class="kc-collection__subtitle">
             {% if product.has_only_default_variant %}

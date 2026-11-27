@@ -55,7 +55,7 @@
                     {% endif %}
                   </a>
 
-                  <a href="{{ result.url }}" class="kc-search__title">{{ result.title }}</a>
+                  <a href="{{ result.url }}" class="kc-search__title" title="{{ result.title | escape }}">{{ result.title }}</a>
 
                   <div class="kc-search__foot">
                     <span class="kc-search__price">
