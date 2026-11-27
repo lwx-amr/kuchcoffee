@@ -57,13 +57,11 @@
 
                   <a href="{{ result.url }}" class="kc-search__title">{{ result.title }}</a>
 
-                  {% if result.price_varies %}
-                    <div class="kc-search__price">{{ 'landing.ui.from_price' | t: price: result.price_min | money }}</div>
-                  {% else %}
-                    <div class="kc-search__price">{{ result.price | money }}</div>
-                  {% endif %}
-
                   <div class="kc-search__foot">
+                    <span class="kc-search__price">
+                      {% if result.price_varies %}<span class="kc-search__price-prefix">{{ 'landing.ui.starting_from' | t }}</span>{% endif %}
+                      <span class="kc-search__price-value">{{ result.price_min | money_without_trailing_zeros }}</span>
+                    </span>
                     <a href="{{ result.url }}" class="kc-btn kc-btn--gold kc-search__cta">{{ 'landing.ui.buy_short' | t }}</a>
                   </div>
                 </article>
@@ -162,13 +160,22 @@
     line-height: 1.25;
   }
   .kc-search__price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 0;
+    line-height: 1.15;
     font-family: var(--font-mono--family);
-    font-size: 12px;
-    color: var(--color-gold);
+    color: var(--color-ink);
   }
+  .kc-search__price-prefix { font-size: 10px; opacity: 0.8; }
+  .kc-search__price-value { font-size: 13px; font-weight: 700; white-space: nowrap; }
   .kc-search__foot {
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
   }
   .kc-search__cta {
     min-width: 84px;

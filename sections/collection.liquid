@@ -129,10 +129,11 @@
             {% endif %}
           </div>
 
+          <style>.kc-collection__foot{align-items:flex-end}.kc-collection__price{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;line-height:1.15}.kc-collection__price-value{white-space:nowrap}</style>
           <div class="kc-collection__foot">
             <span class="kc-collection__price">
-              {% assign price_variant_money = display_price | money %}
-              <span class="kc-collection__price-prefix">{{ 'landing.ui.starting_from' | t }}</span>
+              {% assign price_variant_money = display_price | money_without_trailing_zeros %}
+              {% if product.price_varies %}<span class="kc-collection__price-prefix">{{ 'landing.ui.starting_from' | t }}</span>{% endif %}
               <span class="kc-collection__price-value">{{ price_variant_money }}</span>
             </span>
             <a href="{{ product.url }}" class="kc-btn kc-btn--gold kc-collection__cta">{{ 'landing.ui.buy_short' | t }}</a>
@@ -274,14 +275,17 @@
   .kc-collection__foot {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     gap: 8px;
     margin-top: 10px;
   }
   .kc-collection__price {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 0;
+    line-height: 1.15;
     font-family: var(--font-mono--family);
     color: var(--color-ink);
   }
@@ -291,6 +295,7 @@
     opacity: 0.8;
   }
   .kc-collection__price-value {
+    white-space: nowrap;
     font-size: 12px;
     font-weight: 700;
   }
