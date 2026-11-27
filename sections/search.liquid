@@ -169,7 +169,7 @@
     font-family: var(--font-mono--family);
     color: var(--color-ink);
   }
-  .kc-search__price-prefix { font-size: 10px; opacity: 0.8; }
+  .kc-search__price-prefix { font-size: 10px; opacity: 0.8; white-space: nowrap; }
   .kc-search__price-value { font-size: 13px; font-weight: 700; white-space: nowrap; }
   .kc-search__foot {
     display: flex;
@@ -178,7 +178,9 @@
     gap: 8px;
   }
   .kc-search__cta {
-    min-width: 84px;
+    min-width: 0;
+    flex-shrink: 0;
+    padding: 4px 12px;
   }
   .kc-search__empty {
     display: grid;
