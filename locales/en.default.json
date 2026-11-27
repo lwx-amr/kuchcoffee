@@ -144,7 +144,7 @@
       "add_bundle": "Add bundle"
     },
     "trust": {
-      "shipping": "Free shipping\nover $40",
+      "shipping": "Free shipping\nover 1,200 EGP",
       "roasted": "Freshly\nroasted",
       "specialty": "Specialty\ngrade",
       "checkout": "Secure\ncheckout"
@@ -195,7 +195,7 @@
     "write_review": "Write one →",
     "related_title": "You may also like",
     "trust": {
-      "shipping": "Free shipping over $40",
+      "shipping": "Free shipping over 1,200 EGP",
       "roasted": "Roasted fresh weekly",
       "guarantee": "30-day guarantee"
     },
