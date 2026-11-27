@@ -45,6 +45,7 @@
       "show_note": "إظهار خانة ملاحظة الطلب"
     },
     "secure_notice": "◎ دفع آمن · مشفّر بـ SSL",
+    "payment_methods": "طرق الدفع",
     "shipping_label": "الشحن",
     "shipping_notice": "الشحن والضرايب بيتحسبوا في صفحة الدفع.",
     "shipping_value": "بيتحسب عند الدفع",

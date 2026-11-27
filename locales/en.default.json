@@ -54,6 +54,7 @@
       "show_note": "Show order note field"
     },
     "secure_notice": "◎ Secure checkout · SSL encrypted",
+    "payment_methods": "Payment methods",
     "shipping_label": "Shipping",
     "shipping_notice": "Shipping and taxes are calculated at checkout.",
     "shipping_value": "Calculated at checkout",

@@ -161,6 +161,13 @@
             <button class="kc-btn kc-btn--gold kc-cart__checkout" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
             <a class="kc-cart__continue" href="{{ continue_url }}"><span class="kc-dir-arrow" aria-hidden="true">←</span> {{ 'cart.continue' | t }}</a>
             <p class="kc-cart__secure">{{ 'cart.secure_notice' | t }}</p>
+            {%- if shop.enabled_payment_types.size > 0 -%}
+              <ul class="kc-cart__payments" aria-label="{{ 'cart.payment_methods' | t }}">
+                {%- for type in shop.enabled_payment_types -%}
+                  <li>{{ type | payment_type_svg_tag: class: 'kc-cart__payment-icon' }}</li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
           </div>
 
         </div>
@@ -499,6 +506,22 @@
 
   .kc-cart__secure {
     font-size: 8px;
+  }
+
+  .kc-cart__payments {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kc-cart__payment-icon {
+    display: block;
+    width: 34px;
+    height: 22px;
   }
 
   @media screen and (min-width: 750px) {
