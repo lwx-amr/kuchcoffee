@@ -159,7 +159,7 @@
 
           <div class="kc-cart__cta">
             <button class="kc-btn kc-btn--gold kc-cart__checkout" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
-            <a class="kc-cart__continue" href="{{ continue_url }}">← {{ 'cart.continue' | t }}</a>
+            <a class="kc-cart__continue" href="{{ continue_url }}"><span class="kc-dir-arrow" aria-hidden="true">←</span> {{ 'cart.continue' | t }}</a>
             <p class="kc-cart__secure">{{ 'cart.secure_notice' | t }}</p>
           </div>
 
@@ -197,8 +197,8 @@
     max-width: 420px;
     margin: 0 auto;
     background: #fff;
-    border-left: 1px solid var(--color-line);
-    border-right: 1px solid var(--color-line);
+    border-inline-start: 1px solid var(--color-line);
+    border-inline-end: 1px solid var(--color-line);
   }
 
   .kc-cart__title {
@@ -374,11 +374,11 @@
   }
 
   .kc-cart__qty-btn:first-of-type {
-    border-right: 1px solid var(--color-line);
+    border-inline-end: 1px solid var(--color-line);
   }
 
   .kc-cart__qty-btn:last-of-type {
-    border-left: 1px solid var(--color-line);
+    border-inline-start: 1px solid var(--color-line);
   }
 
   .kc-cart__qty-input {

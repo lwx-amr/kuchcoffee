@@ -3,9 +3,13 @@
   assign cart_count = cart.item_count
   assign color_scheme = section.settings.color_scheme | default: 'light'
   assign about_url = section.settings.about_url
+  assign root = routes.root_url | remove_last: '/'
+  assign about_fallback_url = root | append: '/pages/about'
+  assign favourites_fallback_url = root | append: '/pages/favourites'
+  assign favourites_url = pages['favourites'].url | default: favourites_fallback_url
 
   if about_url == blank
-    assign about_url = pages['about'].url | default: '/pages/about'
+    assign about_url = pages['about'].url | default: about_fallback_url
   endif
 
   if request.page_type == 'index'
@@ -76,12 +80,31 @@
     </nav>
 
     <div class="kc-header__icons">
+      {%- if localization.available_languages.size > 1 -%}
+        {%- form 'localization', class: 'kc-lang' -%}
+          {%- for language in localization.available_languages -%}
+            {%- unless language.iso_code == localization.language.iso_code -%}
+              <button
+                type="submit"
+                name="language_code"
+                value="{{ language.iso_code }}"
+                class="kc-header__icon kc-lang__btn"
+                lang="{{ language.iso_code }}"
+                aria-label="{{ language.endonym_name }}"
+                title="{{ language.endonym_name }}"
+              >
+                {%- if language.iso_code == 'ar' -%}ع{%- else -%}{{ language.iso_code | upcase }}{%- endif -%}
+              </button>
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endform -%}
+      {%- endif -%}
       <a href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}" class="kc-header__icon{% if is_search_page %} is-active{% endif %}">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
           <circle cx="6" cy="6" r="4"/><path d="M9 9l4 4"/>
         </svg>
       </a>
-      <a href="/pages/favourites" aria-label="{{ 'general.favourites' | t }}" class="kc-header__icon">
+      <a href="{{ favourites_url }}" aria-label="{{ 'general.favourites' | t }}" class="kc-header__icon">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
           <path d="M7 12C7 12 1.5 8.5 1.5 5a3 3 0 015.5 0 3 3 0 015.5 0C12.5 8.5 7 12 7 12z"/>
         </svg>
@@ -247,6 +270,21 @@
   }
   .kc-header[data-scheme="dark"] .kc-header__icon:hover { background: var(--color-cream); color: var(--color-ink); }
 
+  .kc-lang { display: contents; }
+  .kc-lang__btn {
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    font-family: var(--font-mono--family);
+    font-size: 11px;
+    line-height: 1;
+  }
+  .kc-lang__btn[lang="ar"] {
+    font-family: 'Cairo', var(--font-primary--family);
+    font-size: 14px;
+  }
+
   .kc-header__burger { display: none; }
   .kc-header__burger-close { display: none; }
   .kc-header[data-menu-open="true"] .kc-header__burger-open { display: none; }
@@ -257,7 +295,7 @@
   .kc-header__badge {
     position: absolute;
     top: -5px;
-    right: -5px;
+    inset-inline-end: -5px;
     min-width: 16px;
     height: 16px;
     padding: 0 4px;
@@ -306,7 +344,7 @@
     }
     .kc-header__icons {
       gap: 8px;
-      margin-left: auto;
+      margin-inline-start: auto;
     }
     .kc-header__icon {
       width: 30px;

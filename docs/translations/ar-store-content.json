@@ -1,0 +1,520 @@
+{
+  "_instructions": [
+    "Replace every \"ar\" value that starts with [AR] with the Arabic text. Leave \"en\" as it is (it becomes the English translation).",
+    "Keep HTML tags in descriptions (<p>, <strong>, <ul>...) — translate only the text between them.",
+    "Option values like '250 g' or '1 kg' can stay as they are if you prefer; just remove the [AR] prefix.",
+    "The apply script refuses to run while any [AR] placeholder remains."
+  ],
+  "products": [
+    {
+      "handle": "hams",
+      "title": {
+        "en": "Hams",
+        "ar": "[AR] Hams"
+      },
+      "description_html": {
+        "en": "<p>Hams is our gentlest blend: smooth, rounded and easy to love. It brews a soft cup with a creamy foam and a clean, mellow finish, the kind of coffee you share slowly with good company. Ideal if you like your Turkish coffee balanced rather than bold. Available in light, medium and dark roast.</p>",
+        "ar": "[AR] <p>Hams is our gentlest blend: smooth, rounded and easy to love. It brews a soft cup with a creamy foam and a clean, mellow finish, the kind of coffee you share slowly with good company. Ideal if you like your Turkish coffee balanced rather than bold. Available in light, medium and dark roast.</p>"
+      }
+    },
+    {
+      "handle": "coffee-scale-with-timer",
+      "title": {
+        "en": "Coffee Scale with Timer",
+        "ar": "[AR] Coffee Scale with Timer"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "hero-smart-coffee-scale",
+      "title": {
+        "en": "Hero Smart Coffee Scale",
+        "ar": "[AR] Hero Smart Coffee Scale"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "handmade-pottery-espresso-cups-set-of-2-100-ml",
+      "title": {
+        "en": "Handmade Pottery Espresso Cups, Set of 2 (100 ml)",
+        "ar": "[AR] Handmade Pottery Espresso Cups, Set of 2 (100 ml)"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "manual-coffee-grinder-5-settings",
+      "title": {
+        "en": "Manual Coffee Grinder, 5 Settings",
+        "ar": "[AR] Manual Coffee Grinder, 5 Settings"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "matte-black-milk-pitcher-350-ml",
+      "title": {
+        "en": "Matte Black Milk Pitcher (350 ml)",
+        "ar": "[AR] Matte Black Milk Pitcher (350 ml)"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "stainless-steel-v60-dripper",
+      "title": {
+        "en": "Stainless Steel V60 Dripper",
+        "ar": "[AR] Stainless Steel V60 Dripper"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "cafec-abaca-v60-paper-filters-100-pcs",
+      "title": {
+        "en": "CAFEC Abaca V60 Paper Filters (100 pcs)",
+        "ar": "[AR] CAFEC Abaca V60 Paper Filters (100 pcs)"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "espresso-tamper-51-mm",
+      "title": {
+        "en": "Espresso Tamper 51 mm",
+        "ar": "[AR] Espresso Tamper 51 mm"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "atlas",
+      "title": {
+        "en": "Atlas",
+        "ar": "[AR] Atlas"
+      },
+      "description_html": {
+        "en": "<p>Atlas carries the full character of a classic Turkish coffee: a fuller body, a rich aroma and a lingering, chocolatey depth. It's the everyday cup that holds its own, morning or evening, with or without sugar. A dependable blend for those who want flavour in every sip. Available in light, medium and dark roast.</p>",
+        "ar": "[AR] <p>Atlas carries the full character of a classic Turkish coffee: a fuller body, a rich aroma and a lingering, chocolatey depth. It's the everyday cup that holds its own, morning or evening, with or without sugar. A dependable blend for those who want flavour in every sip. Available in light, medium and dark roast.</p>"
+      }
+    },
+    {
+      "handle": "jabarout",
+      "title": {
+        "en": "Jabarout",
+        "ar": "[AR] Jabarout"
+      },
+      "description_html": {
+        "en": "<p>Jabarout is made for those who like their coffee strong and unapologetic. Intense, full-bodied and bold, it delivers a deep, powerful cup with a thick foam and a long finish. One cup is enough to wake the whole house. Available in light, medium and dark roast.</p>",
+        "ar": "[AR] <p>Jabarout is made for those who like their coffee strong and unapologetic. Intense, full-bodied and bold, it delivers a deep, powerful cup with a thick foam and a long finish. One cup is enough to wake the whole house. Available in light, medium and dark roast.</p>"
+      }
+    },
+    {
+      "handle": "hazelnut-coffee",
+      "title": {
+        "en": "Hazelnut Coffee",
+        "ar": "[AR] Hazelnut Coffee"
+      },
+      "description_html": {
+        "en": "<p>Our Turkish coffee blended with the warm, toasty sweetness of hazelnut. The aroma fills the room the moment you open the bag, and every cup finishes nutty and smooth. A comforting favourite for slow mornings and afternoon breaks.</p>",
+        "ar": "[AR] <p>Our Turkish coffee blended with the warm, toasty sweetness of hazelnut. The aroma fills the room the moment you open the bag, and every cup finishes nutty and smooth. A comforting favourite for slow mornings and afternoon breaks.</p>"
+      }
+    },
+    {
+      "handle": "french-coffee-chocolate",
+      "title": {
+        "en": "French Coffee – Chocolate",
+        "ar": "[AR] French Coffee – Chocolate"
+      },
+      "description_html": {
+        "en": "<p>Creamy French-style Turkish coffee with a rich layer of chocolate. Smooth, velvety and indulgent: dessert and coffee in one cup. Brew it like your usual Turkish coffee and enjoy a sweeter, rounder finish.</p>",
+        "ar": "[AR] <p>Creamy French-style Turkish coffee with a rich layer of chocolate. Smooth, velvety and indulgent: dessert and coffee in one cup. Brew it like your usual Turkish coffee and enjoy a sweeter, rounder finish.</p>"
+      }
+    },
+    {
+      "handle": "french-coffee-classic",
+      "title": {
+        "en": "French Coffee – Classic",
+        "ar": "[AR] French Coffee – Classic"
+      },
+      "description_html": {
+        "en": "<p>The classic French-style Turkish coffee: smooth, creamy and lightly sweet, with a soft, vanilla-like note that takes the edge off. A lovely choice for anyone who finds regular Turkish coffee too strong.</p>",
+        "ar": "[AR] <p>The classic French-style Turkish coffee: smooth, creamy and lightly sweet, with a soft, vanilla-like note that takes the edge off. A lovely choice for anyone who finds regular Turkish coffee too strong.</p>"
+      }
+    },
+    {
+      "handle": "colombian",
+      "title": {
+        "en": "Colombian",
+        "ar": "[AR] Colombian"
+      },
+      "description_html": {
+        "en": "<p>A balanced, crowd-pleasing espresso from Colombia. Expect a smooth body, bright but gentle acidity, and notes of caramel and cocoa. It pulls a sweet, well-rounded shot and shines in lattes and cappuccinos alike.</p>",
+        "ar": "[AR] <p>A balanced, crowd-pleasing espresso from Colombia. Expect a smooth body, bright but gentle acidity, and notes of caramel and cocoa. It pulls a sweet, well-rounded shot and shines in lattes and cappuccinos alike.</p>"
+      }
+    },
+    {
+      "handle": "brazilian",
+      "title": {
+        "en": "Brazilian",
+        "ar": "[AR] Brazilian"
+      },
+      "description_html": {
+        "en": "<p>Low in acidity and rich in body, our Brazilian espresso delivers nutty, chocolatey notes and a thick, golden crema. Comforting and dependable, it's the classic base for a great espresso or a milky drink.</p>",
+        "ar": "[AR] <p>Low in acidity and rich in body, our Brazilian espresso delivers nutty, chocolatey notes and a thick, golden crema. Comforting and dependable, it's the classic base for a great espresso or a milky drink.</p>"
+      }
+    },
+    {
+      "handle": "ethiopian",
+      "title": {
+        "en": "Ethiopian",
+        "ar": "[AR] Ethiopian"
+      },
+      "description_html": {
+        "en": "<p>Bright, aromatic and unmistakably elegant. Ethiopia is the birthplace of coffee, and these beans show why: floral aromas, a lively fruity acidity and notes of berries and citrus over a light, tea-like body. A vibrant, characterful shot for those who love to taste something different.</p>",
+        "ar": "[AR] <p>Bright, aromatic and unmistakably elegant. Ethiopia is the birthplace of coffee, and these beans show why: floral aromas, a lively fruity acidity and notes of berries and citrus over a light, tea-like body. A vibrant, characterful shot for those who love to taste something different.</p>"
+      }
+    },
+    {
+      "handle": "moka-pot-3-cups",
+      "title": {
+        "en": "Moka Pot, 3 Cups",
+        "ar": "[AR] Moka Pot, 3 Cups"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "portafilter-dosing-ring-51-mm",
+      "title": {
+        "en": "Portafilter Dosing Ring 51 mm",
+        "ar": "[AR] Portafilter Dosing Ring 51 mm"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "stainless-steel-turkish-coffee-pot-180-ml",
+      "title": {
+        "en": "Stainless Steel Turkish Coffee Pot (180 ml)",
+        "ar": "[AR] Stainless Steel Turkish Coffee Pot (180 ml)"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "hero-french-press",
+      "title": {
+        "en": "Hero French Press",
+        "ar": "[AR] Hero French Press"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "hero-knock-box",
+      "title": {
+        "en": "Hero Knock Box",
+        "ar": "[AR] Hero Knock Box"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "gooseneck-pour-over-kettle-with-thermometer-600-ml",
+      "title": {
+        "en": "Gooseneck Pour-Over Kettle with Thermometer (600 ml)",
+        "ar": "[AR] Gooseneck Pour-Over Kettle with Thermometer (600 ml)"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "hero-airtight-glass-coffee-canister",
+      "title": {
+        "en": "Hero Airtight Glass Coffee Canister",
+        "ar": "[AR] Hero Airtight Glass Coffee Canister"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ],
+  "options": {
+    "Roast": {
+      "name": {
+        "en": "Roast",
+        "ar": "[AR] Roast"
+      },
+      "values": {
+        "Light": {
+          "en": "Light",
+          "ar": "[AR] Light"
+        },
+        "Medium": {
+          "en": "Medium",
+          "ar": "[AR] Medium"
+        },
+        "Dark": {
+          "en": "Dark",
+          "ar": "[AR] Dark"
+        }
+      }
+    },
+    "Size": {
+      "name": {
+        "en": "Size",
+        "ar": "[AR] Size"
+      },
+      "values": {
+        "250 g": {
+          "en": "250 g",
+          "ar": "[AR] 250 g"
+        },
+        "500 g": {
+          "en": "500 g",
+          "ar": "[AR] 500 g"
+        },
+        "1 kg": {
+          "en": "1 kg",
+          "ar": "[AR] 1 kg"
+        }
+      }
+    }
+  },
+  "collections": [
+    {
+      "handle": "espresso-beans",
+      "title": {
+        "en": "Espresso Beans",
+        "ar": "[AR] Espresso Beans"
+      },
+      "description_html": {
+        "en": "<p>Whole beans from three origins, roasted for espresso machines and moka pots. Grind fresh for the best cup.</p>",
+        "ar": "[AR] <p>Whole beans from three origins, roasted for espresso machines and moka pots. Grind fresh for the best cup.</p>"
+      }
+    },
+    {
+      "handle": "turkish-coffee",
+      "title": {
+        "en": "Turkish Coffee",
+        "ar": "[AR] Turkish Coffee"
+      },
+      "description_html": {
+        "en": "<p>Finely ground for the cezve. Three house blends, each available in the roast you love: light, medium or dark.</p>",
+        "ar": "[AR] <p>Finely ground for the cezve. Three house blends, each available in the roast you love: light, medium or dark.</p>"
+      }
+    },
+    {
+      "handle": "flavored-coffee",
+      "title": {
+        "en": "Flavored Coffee",
+        "ar": "[AR] Flavored Coffee"
+      },
+      "description_html": {
+        "en": "<p>Turkish and French-style blends with a twist, for the days you want something a little sweeter.</p>",
+        "ar": "[AR] <p>Turkish and French-style blends with a twist, for the days you want something a little sweeter.</p>"
+      }
+    },
+    {
+      "handle": "equipment",
+      "title": {
+        "en": "Equipment",
+        "ar": "[AR] Equipment"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "best-selling",
+      "title": {
+        "en": "Best Selling",
+        "ar": "[AR] Best Selling"
+      },
+      "description_html": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ],
+  "pages": [
+    {
+      "handle": "contact",
+      "title": {
+        "en": "Contact",
+        "ar": "[AR] Contact"
+      },
+      "body_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "about",
+      "title": {
+        "en": "About",
+        "ar": "[AR] About"
+      },
+      "body_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "categories",
+      "title": {
+        "en": "Categories",
+        "ar": "[AR] Categories"
+      },
+      "body_html": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "handle": "favourites",
+      "title": {
+        "en": "Favourites",
+        "ar": "[AR] Favourites"
+      },
+      "body_html": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ],
+  "menus": [
+    {
+      "handle": "main-menu",
+      "title": {
+        "en": "Main menu",
+        "ar": "[AR] Main menu"
+      },
+      "items": [
+        {
+          "url": "/",
+          "title": {
+            "en": "Home",
+            "ar": "[AR] Home"
+          }
+        },
+        {
+          "url": "/collections/all",
+          "title": {
+            "en": "Catalog",
+            "ar": "[AR] Catalog"
+          }
+        },
+        {
+          "url": "/pages/contact",
+          "title": {
+            "en": "Contact",
+            "ar": "[AR] Contact"
+          }
+        }
+      ]
+    },
+    {
+      "handle": "footer",
+      "title": {
+        "en": "Footer menu",
+        "ar": "[AR] Footer menu"
+      },
+      "items": [
+        {
+          "url": "/search",
+          "title": {
+            "en": "Search",
+            "ar": "[AR] Search"
+          }
+        }
+      ]
+    },
+    {
+      "handle": "kc-shop",
+      "title": {
+        "en": "Shop",
+        "ar": "[AR] Shop"
+      },
+      "items": [
+        {
+          "url": "/collections/espresso-beans",
+          "title": {
+            "en": "Espresso Beans",
+            "ar": "[AR] Espresso Beans"
+          }
+        },
+        {
+          "url": "/collections/turkish-coffee",
+          "title": {
+            "en": "Turkish Coffee",
+            "ar": "[AR] Turkish Coffee"
+          }
+        },
+        {
+          "url": "/collections/flavored-coffee",
+          "title": {
+            "en": "Flavored Coffee",
+            "ar": "[AR] Flavored Coffee"
+          }
+        },
+        {
+          "url": "/collections/equipment",
+          "title": {
+            "en": "Equipment",
+            "ar": "[AR] Equipment"
+          }
+        }
+      ]
+    },
+    {
+      "handle": "kc-company",
+      "title": {
+        "en": "Company",
+        "ar": "[AR] Company"
+      },
+      "items": [
+        {
+          "url": "/pages/about",
+          "title": {
+            "en": "About",
+            "ar": "[AR] About"
+          }
+        }
+      ]
+    }
+  ]
+}

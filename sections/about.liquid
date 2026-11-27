@@ -3,15 +3,25 @@
   Used by templates/page.about.json; all copy editable via section settings.
 {% endcomment %}
 
+{%- liquid
+  assign about_eyebrow = 'about.eyebrow' | t
+  assign about_title = 'about.title' | t
+  assign about_story = 'about.story_html' | t
+  assign about_contact_eyebrow = 'about.contact_eyebrow' | t
+  assign about_contact_title = 'about.contact_title' | t
+  assign about_contact_body = 'about.contact_body' | t
+  assign about_contact_note = 'about.contact_note' | t
+  assign about_dm = 'about.send_dm' | t
+-%}
 <section class="kc-about">
   <div class="kc-about__hero kc-home__pattern">
-    <p class="kc-tag kc-tag--gold">{{ section.settings.eyebrow }}</p>
-    <h1>{{ section.settings.title }}</h1>
+    <p class="kc-tag kc-tag--gold">{{ section.settings.eyebrow | default: about_eyebrow }}</p>
+    <h1>{{ section.settings.title | default: about_title }}</h1>
   </div>
 
   <div class="kc-about__body">
     <div class="kc-about__story">
-      {{ section.settings.story }}
+      {{ section.settings.story | default: about_story }}
       {% if page.content != blank %}
         {{ page.content }}
       {% endif %}
@@ -22,8 +32,14 @@
         {% for block in section.blocks %}
           <div class="kc-about__value" {{ block.shopify_attributes }}>
             <div class="kc-about__value-num">{{ forloop.index | prepend: '0' }}</div>
-            <h3>{{ block.settings.title }}</h3>
-            <p>{{ block.settings.text }}</p>
+            {%- liquid
+              assign value_title_key = 'about.value_' | append: forloop.index | append: '_title'
+              assign value_text_key = 'about.value_' | append: forloop.index | append: '_text'
+              assign value_title = value_title_key | t
+              assign value_text = value_text_key | t
+            -%}
+            <h3>{{ block.settings.title | default: value_title }}</h3>
+            <p>{{ block.settings.text | default: value_text }}</p>
           </div>
         {% endfor %}
       </div>
@@ -31,31 +47,31 @@
 
     <div class="kc-about__contact">
       <div class="kc-about__contact-intro">
-        <p class="kc-tag kc-tag--gold">{{ section.settings.contact_eyebrow }}</p>
-        <h2>{{ section.settings.contact_title }}</h2>
-        <p class="kc-about__contact-body">{{ section.settings.contact_body }}</p>
+        <p class="kc-tag kc-tag--gold">{{ section.settings.contact_eyebrow | default: about_contact_eyebrow }}</p>
+        <h2>{{ section.settings.contact_title | default: about_contact_title }}</h2>
+        <p class="kc-about__contact-body">{{ section.settings.contact_body | default: about_contact_body }}</p>
       </div>
 
       <div class="kc-about__channels">
         {% if section.settings.email != blank %}
           <a href="mailto:{{ section.settings.email }}" class="kc-about__channel">
-            <span class="kc-about__channel-label">Email</span>
+            <span class="kc-about__channel-label">{{ 'about.channel_email' | t }}</span>
             <span class="kc-about__channel-value">{{ section.settings.email }}</span>
           </a>
         {% endif %}
         {% if section.settings.phone != blank %}
           <a href="tel:{{ section.settings.phone | remove: ' ' }}" class="kc-about__channel">
-            <span class="kc-about__channel-label">Phone</span>
+            <span class="kc-about__channel-label">{{ 'about.channel_phone' | t }}</span>
             <span class="kc-about__channel-value">{{ section.settings.phone }}</span>
           </a>
         {% endif %}
         {% if section.settings.instagram_url != blank %}
           <a href="{{ section.settings.instagram_url }}" class="kc-about__channel">
-            <span class="kc-about__channel-label">Instagram</span>
-            <span class="kc-about__channel-value">{{ section.settings.instagram_handle | default: 'Send us a DM' }}</span>
+            <span class="kc-about__channel-label">{{ 'about.channel_instagram' | t }}</span>
+            <span class="kc-about__channel-value">{{ section.settings.instagram_handle | default: about_dm }}</span>
           </a>
         {% endif %}
-        <p class="kc-about__channel-note">{{ section.settings.contact_note }}</p>
+        <p class="kc-about__channel-note">{{ section.settings.contact_note | default: about_contact_note }}</p>
       </div>
     </div>
   </div>
@@ -80,7 +96,7 @@
     font-size: 32px;
     line-height: 1.05;
     letter-spacing: -0.02em;
-    max-width: 16ch;
+    max-width: calc(16 * var(--kc-ch, 1ch));
   }
   .kc-about__body {
     padding: 32px 20px 64px;
@@ -90,7 +106,7 @@
   .kc-about__story {
     font-size: 16px;
     line-height: 1.7;
-    max-width: 62ch;
+    max-width: calc(62 * var(--kc-ch, 1ch));
   }
   .kc-about__story p { margin: 0 0 16px; }
 
@@ -137,7 +153,7 @@
     font-size: 14px;
     line-height: 1.6;
     color: var(--color-cream-soft);
-    max-width: 40ch;
+    max-width: calc(40 * var(--kc-ch, 1ch));
   }
   .kc-about__channels {
     display: grid;
@@ -204,38 +220,32 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "t:labels.eyebrow",
-      "default": "Our story"
+      "label": "t:labels.eyebrow"
     },
     {
       "type": "text",
       "id": "title",
-      "label": "t:labels.heading",
-      "default": "Coffee is a ritual. We keep it sacred."
+      "label": "t:labels.heading"
     },
     {
       "type": "richtext",
       "id": "story",
-      "label": "t:labels.story",
-      "default": "<p>KuchCoffee started with a simple frustration: great coffee in Egypt was either imported, stale, or impossible to find. So we decided to roast it ourselves.</p><p>Every batch is roasted fresh in small quantities — from bold espresso blends to bright single origins and the Turkish coffee our grandmothers taught us to respect. We don't stock warehouses; we roast, pack, and ship, so what lands at your door still smells like the roastery.</p><p>Whether your ritual is a slow dawn pour-over or a copper cezve on the stove, we're here for it — now in Cairo and Sahel, and very soon all over Egypt.</p>"
+      "label": "t:labels.story"
     },
     {
       "type": "text",
       "id": "contact_eyebrow",
-      "label": "t:labels.contact_eyebrow",
-      "default": "Say hello"
+      "label": "t:labels.contact_eyebrow"
     },
     {
       "type": "text",
       "id": "contact_title",
-      "label": "t:labels.contact_heading",
-      "default": "The ritual is better shared"
+      "label": "t:labels.contact_heading"
     },
     {
       "type": "text",
       "id": "contact_body",
-      "label": "t:labels.contact_body",
-      "default": "Questions about your order, our beans, or brewing at home? Our team answers everything — no bots, just coffee people."
+      "label": "t:labels.contact_body"
     },
     {
       "type": "text",
@@ -262,8 +272,7 @@
     {
       "type": "text",
       "id": "contact_note",
-      "label": "t:labels.contact_note",
-      "default": "We reply within 24 hours on business days."
+      "label": "t:labels.contact_note"
     }
   ],
   "blocks": [

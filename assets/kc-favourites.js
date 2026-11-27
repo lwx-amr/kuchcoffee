@@ -9,6 +9,12 @@
 (function () {
   var KEY = 'kc:favourites';
 
+  // Locale-aware storefront root ("/" or "/en/") so products load in the visitor's language.
+  function kcRoot() {
+    var root = window.Shopify && window.Shopify.routes && window.Shopify.routes.root;
+    return typeof root === 'string' && root ? root : '/';
+  }
+
   function read() {
     try {
       var raw = window.localStorage.getItem(KEY);
@@ -103,7 +109,7 @@
       grid.hidden = false;
 
       var fragments = handles.map(function (handle) {
-        return fetch('/products/' + encodeURIComponent(handle) + '.js', { headers: { Accept: 'application/json' } })
+        return fetch(kcRoot() + 'products/' + encodeURIComponent(handle) + '.js', { headers: { Accept: 'application/json' } })
           .then(function (r) { return r.ok ? r.json() : null; })
           .catch(function () { return null; });
       });
@@ -114,7 +120,7 @@
           var node = tmpl.content.firstElementChild.cloneNode(true);
 
           node.querySelectorAll('[data-fav-link]').forEach(function (a) {
-            a.setAttribute('href', p.url || ('/products/' + p.handle));
+            a.setAttribute('href', p.url || (kcRoot() + 'products/' + p.handle));
           });
 
           var media = node.querySelector('[data-fav-media]');

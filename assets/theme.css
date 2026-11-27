@@ -210,7 +210,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .kc-fav {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   width: 26px;
   height: 26px;
   display: grid;
@@ -309,7 +309,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .shopify-policy__body ul,
 .shopify-policy__body ol {
   margin: 0 0 14px;
-  padding-left: 22px;
+  padding-inline-start: 22px;
 }
 .shopify-policy__body ul { list-style: disc; }
 .shopify-policy__body ol { list-style: decimal; }
@@ -339,4 +339,27 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   width: 1px; height: 1px; padding: 0;
   margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
   white-space: nowrap; border: 0;
+}
+
+/* ─── Right-to-left (Arabic) ─── */
+/* Directional arrows point the reading direction. */
+[dir="rtl"] .kc-dir-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+/* Letter-spacing breaks Arabic letter joining. */
+[dir="rtl"] body,
+[dir="rtl"] body * {
+  letter-spacing: 0 !important;
+}
+/* Brand wordmark and numbers stay left-to-right inside Arabic text. */
+[dir="rtl"] .kc-logo,
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="tel"] {
+  direction: ltr;
+}
+/* Character-based widths ("34ch") depend on the font; Cairo's are much narrower
+   than the Latin brand fonts, so Arabic uses an em-based character width. */
+[dir="rtl"] {
+  --kc-ch: 0.5em;
 }

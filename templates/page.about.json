@@ -5,24 +5,15 @@
       "blocks": {
         "value_fresh": {
           "type": "value",
-          "settings": {
-            "title": "Roasted fresh, always",
-            "text": "Small batches, roasted to order. Your coffee ships within days of the roast — never off a warehouse shelf."
-          }
+          "settings": {}
         },
         "value_ritual": {
           "type": "value",
-          "settings": {
-            "title": "Rooted in ritual",
-            "text": "From modern espresso to traditional Turkish coffee — we honour every way Egypt brews."
-          }
+          "settings": {}
         },
         "value_egypt": {
           "type": "value",
-          "settings": {
-            "title": "Cairo & Sahel",
-            "text": "Now delivering in Cairo and Sahel — and very soon, all of Egypt. Fresh coffee, delivered to your door."
-          }
+          "settings": {}
         }
       },
       "block_order": ["value_fresh", "value_ritual", "value_egypt"],

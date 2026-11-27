@@ -1,0 +1,267 @@
+{
+  "404": {
+    "back_to_shopping": "[AR] Shop all coffee",
+    "browse_categories": "[AR] Browse categories",
+    "eyebrow": "[AR] Lost ritual",
+    "not_found": "[AR] The page you were looking for is not brewing here anymore. Search the store or jump back into our coffee collections.",
+    "quick_links": "[AR] Popular coffee categories",
+    "search_label": "[AR] Search KuchCoffee",
+    "search_placeholder": "[AR] Search coffee, equipment, or bundles",
+    "search_submit": "[AR] Search",
+    "title": "[AR] This page is off the menu"
+  },
+  "blog": {
+    "article_comments": "[AR] Comments",
+    "article_metadata_html": "[AR] {{ date }} by {{ author }}",
+    "comment_form_body": "[AR] Comment",
+    "comment_form_email": "[AR] Email",
+    "comment_form_name": "[AR] Name",
+    "comment_form_submit": "[AR] Post",
+    "comment_form_title": "[AR] Add a comment"
+  },
+  "cart": {
+    "continue": "[AR] Continue Shopping",
+    "decrease_quantity": "[AR] Decrease quantity",
+    "empty_body": "[AR] Your ritual starts here. Add beans, bundles, or brew gear to build your next order.",
+    "empty_cta": "[AR] Shop the collection",
+    "empty_title": "[AR] Your cart is empty",
+    "empty_visual": "[AR] Cart preview",
+    "eyebrow": "[AR] Your ritual",
+    "increase_quantity": "[AR] Increase quantity",
+    "items_count": "[AR] {{ count }} items",
+    "order_note": "[AR] Order note",
+    "order_note_placeholder": "[AR] Add brew notes, gift instructions, or delivery details",
+    "checkout": "[AR] Proceed to Checkout",
+    "item_details_fallback": "[AR] Coffee",
+    "promo_cta": "[AR] Apply",
+    "promo_helper": "[AR] Discount codes are applied at checkout.",
+    "promo_placeholder": "[AR] ENTER CODE",
+    "promo_summary": "[AR] Promo ({{ title }})",
+    "promo_title": "[AR] Promo code",
+    "save": "[AR] ♡ Save",
+    "savings": "[AR] Savings",
+    "settings": {
+      "continue_url": "[AR] Continue shopping link",
+      "show_note": "[AR] Show order note field"
+    },
+    "secure_notice": "[AR] ◎ Secure checkout · SSL encrypted",
+    "shipping_label": "[AR] Shipping",
+    "shipping_notice": "[AR] Shipping and taxes are calculated at checkout.",
+    "shipping_value": "[AR] Calculated at checkout",
+    "subtotal": "[AR] Subtotal",
+    "summary_title": "[AR] Order Summary",
+    "title": "[AR] Your Cart",
+    "total": "[AR] Total",
+    "quantity": "[AR] Quantity",
+    "unit_price": "[AR] Unit price",
+    "update": "[AR] Update",
+    "remove": "[AR] Remove"
+  },
+  "customers": {
+    "login": {
+      "email": "[AR] Email",
+      "password": "[AR] Password",
+      "submit": "[AR] Sign in",
+      "title": "[AR] Login"
+    }
+  },
+  "collections": {
+    "title": "[AR] Collections"
+  },
+  "general": {
+    "about": "[AR] About",
+    "menu": "[AR] Menu",
+    "primary_nav": "[AR] Primary",
+    "shop": "[AR] Shop",
+    "all_products": "[AR] All products",
+    "company": "[AR] Company",
+    "favourites": "[AR] Favourites",
+    "cart": "[AR] Cart",
+    "search": "[AR] Search",
+    "items": "[AR] items",
+    "privacy": "[AR] Privacy",
+    "terms": "[AR] Terms",
+    "support": "[AR] Support",
+    "footer_tagline": "[AR] Specialty coffee, roasted fresh. Now delivering in Cairo and Sahel — all of Egypt very soon.",
+    "contact_information": "[AR] Contact information",
+    "shipping_policy": "[AR] Shipping policy",
+    "refund_policy": "[AR] Return & exchange",
+    "privacy_policy": "[AR] Privacy policy",
+    "terms_of_service": "[AR] Terms of service"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "[AR] Add to Apple Wallet",
+    "card": "[AR] Gift card",
+    "expired": "[AR] This gift card has expired",
+    "expires_on": "[AR] Expires on {{ expires_on }}",
+    "use_at_checkout": "[AR] Use this gift card at checkout"
+  },
+  "password": {
+    "title": "[AR] This shop is private",
+    "password": "[AR] Password",
+    "enter": "[AR] Enter"
+  },
+  "search": {
+    "continue": "[AR] Continue shopping",
+    "eyebrow": "[AR] Find your ritual",
+    "empty_title": "[AR] Nothing matched",
+    "title": "[AR] Search",
+    "placeholder": "[AR] Search articles, pages, or products",
+    "product_image": "[AR] Product image",
+    "prompt_body": "[AR] Search for coffee, equipment, or bundles to jump straight to the right product page.",
+    "prompt_title": "[AR] Start searching",
+    "submit": "[AR] Search",
+    "no_results_html": "[AR] No results found for {{ terms }}",
+    "results_for_html": "[AR] {{ count }} results found for {{ terms }}"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "[AR] Est. Istanbul × Copenhagen",
+      "title_line_1": "[AR] Coffee",
+      "title_line_2": "[AR] is a",
+      "title_line_3": "[AR] Ritual.",
+      "body": "[AR] Turkish coffee, espresso beans, single origin roasts, and precision equipment for every daily brew.",
+      "primary_cta": "[AR] Shop now",
+      "secondary_cta": "[AR] Our story"
+    },
+    "collections": {
+      "best_selling": "[AR] Best selling",
+      "espresso_beans": "[AR] Espresso beans",
+      "single_origin": "[AR] Single origin",
+      "turkish_coffee": "[AR] Turkish coffee",
+      "flavored_coffee": "[AR] Flavored coffee",
+      "equipment": "[AR] Equipment",
+      "see_all": "[AR] See all →"
+    },
+    "bundles": {
+      "eyebrow": "[AR] Curated bundles",
+      "title": "[AR] Bundles",
+      "description_fallback": "[AR] Curated bundle for the complete ritual.",
+      "add_bundle": "[AR] Add bundle"
+    },
+    "trust": {
+      "shipping": "[AR] Free shipping\nover 1,200 EGP",
+      "roasted": "[AR] Freshly\nroasted",
+      "specialty": "[AR] Specialty\ngrade",
+      "checkout": "[AR] Secure\ncheckout"
+    },
+    "testimonials": {
+      "title": "[AR] What they say",
+      "stars": "[AR] 5 stars",
+      "quote_1": "[AR] Best Turkish coffee outside Istanbul. Period.",
+      "author_1": "[AR] Ahmed K.",
+      "quote_2": "[AR] The V60 kit changed my morning routine completely.",
+      "author_2": "[AR] Sara M.",
+      "quote_3": "[AR] Finally a brand that actually knows specialty coffee.",
+      "author_3": "[AR] Tom B."
+    },
+    "social": {
+      "title": "@kuchcoffee",
+      "cta": "[AR] Follow us →",
+      "caption": "[AR] Tag us to be featured"
+    },
+    "newsletter": {
+      "eyebrow": "[AR] Join the ritual",
+      "title": "[AR] Get 10% off your first order",
+      "body": "[AR] New roasts, drops, and rituals straight to your inbox.",
+      "placeholder": "your@email.com",
+      "cta": "[AR] Subscribe",
+      "success": "[AR] You're in. Your 10% code is on its way — check your inbox (and spam, just in case)."
+    },
+    "ui": {
+      "add_to_cart": "[AR] Add to cart",
+      "add_short": "[AR] Add",
+      "buy_short": "[AR] Buy",
+      "product_image": "[AR] Product image",
+      "package_image": "[AR] Bundle image",
+      "customer_screenshot": "[AR] Customer screenshot",
+      "gallery_image": "[AR] Gallery image",
+      "sale": "[AR] Sale",
+      "sold_out": "[AR] Sold out",
+      "from_price": "[AR] From {{ price }}",
+      "starting_from": "[AR] Starting from"
+    }
+  },
+  "product_page": {
+    "breadcrumb_shop": "[AR] Shop",
+    "tasting_notes": "[AR] Tasting notes",
+    "add_to_cart": "[AR] Add to cart",
+    "adding": "[AR] Adding...",
+    "check_cart": "[AR] Check cart →",
+    "choose_options": "[AR] Choose options",
+    "decrease_quantity": "[AR] Decrease quantity",
+    "increase_quantity": "[AR] Increase quantity",
+    "quantity": "[AR] Quantity",
+    "sold_out": "[AR] Sold out",
+    "about_title": "[AR] About this coffee",
+    "reviews_title": "[AR] Reviews",
+    "write_review": "[AR] Write one →",
+    "related_title": "[AR] You may also like",
+    "trust": {
+      "shipping": "[AR] Free shipping over 1,200 EGP",
+      "roasted": "[AR] Roasted fresh weekly",
+      "guarantee": "[AR] 30-day guarantee"
+    },
+    "ui": {
+      "product_image": "[AR] Product image",
+      "origin_image": "[AR] Origin image"
+    }
+  },
+  "collection_page": {
+    "eyebrow": "[AR] Category",
+    "fallback_description": "",
+    "breadcrumb_home": "[AR] Shop",
+    "product_count": "[AR] {{ count }} products",
+    "sort": "[AR] Sort",
+    "load_more": "[AR] Load more",
+    "product_image": "[AR] Product image"
+  },
+  "categories_page": {
+    "eyebrow": "[AR] Browse",
+    "title": "[AR] Categories",
+    "item_count": "[AR] {{ count }} products",
+    "espresso_title": "[AR] Espresso Beans",
+    "espresso_subtitle": "[AR] Bold, rich, made for pressure",
+    "single_origin_title": "[AR] Single Origin",
+    "single_origin_subtitle": "[AR] Traceable. Distinct. Remarkable.",
+    "turkish_title": "[AR] Turkish Coffee",
+    "turkish_subtitle": "[AR] The original ritual",
+    "flavored_coffee_title": "[AR] Flavored Coffee",
+    "flavored_coffee_subtitle": "[AR] Hazelnut, vanilla, caramel and more",
+    "equipment_title": "[AR] Equipment",
+    "equipment_subtitle": "[AR] V60, portafilters, grinders and more",
+    "bundles_title": "[AR] Bundles",
+    "bundles_subtitle": "[AR] Everything you need, discounted"
+  },
+  "favourites_page": {
+    "eyebrow": "[AR] Your picks",
+    "title": "[AR] Your Favourites",
+    "count": "[AR] {{ count }} saved",
+    "continue": "[AR] Continue shopping →",
+    "save": "[AR] Save to favourites",
+    "remove": "[AR] Remove from favourites",
+    "view_product": "[AR] View product",
+    "empty_title": "[AR] Nothing saved yet",
+    "empty_body": "[AR] Start saving products you love — tap the heart on any product to keep it here.",
+    "empty_cta": "[AR] Start shopping"
+  },
+  "about": {
+    "eyebrow": "[AR] Our story",
+    "title": "[AR] Coffee is a ritual. We keep it sacred.",
+    "story_html": "[AR] <p>KuchCoffee started with a simple frustration: great coffee in Egypt was either imported, stale, or impossible to find. So we decided to roast it ourselves.</p><p>Every batch is roasted fresh in small quantities — from bold espresso blends to bright single origins and the Turkish coffee our grandmothers taught us to respect. We don't stock warehouses; we roast, pack, and ship, so what lands at your door still smells like the roastery.</p><p>Whether your ritual is a slow dawn pour-over or a copper cezve on the stove, we're here for it — now in Cairo and Sahel, and very soon all over Egypt.</p>",
+    "value_1_title": "[AR] Roasted fresh, always",
+    "value_1_text": "[AR] Small batches, roasted to order. Your coffee ships within days of the roast — never off a warehouse shelf.",
+    "value_2_title": "[AR] Rooted in ritual",
+    "value_2_text": "[AR] From modern espresso to traditional Turkish coffee — we honour every way Egypt brews.",
+    "value_3_title": "[AR] Cairo & Sahel",
+    "value_3_text": "[AR] Now delivering in Cairo and Sahel — and very soon, all of Egypt. Fresh coffee, delivered to your door.",
+    "contact_eyebrow": "[AR] Say hello",
+    "contact_title": "[AR] The ritual is better shared",
+    "contact_body": "[AR] Questions about your order, our beans, or brewing at home? Our team answers everything — no bots, just coffee people.",
+    "contact_note": "[AR] We reply within 24 hours on business days.",
+    "send_dm": "[AR] Send us a DM",
+    "channel_email": "[AR] Email",
+    "channel_phone": "[AR] Phone",
+    "channel_instagram": "[AR] Instagram"
+  }
+}
