@@ -29,7 +29,7 @@
   endif
 
   if story_text == blank
-    assign story_text = product.description | strip_html | truncatewords: 18
+    assign story_text = product.description | strip_html | truncatewords: 90
   endif
 
   assign media_count = product.media.size
@@ -75,7 +75,7 @@
       <div class="kc-product__media-main">
         {% if primary_media != blank %}
           <div data-product-main-image-wrap>
-            {{ primary_media | image_url: width: 1600 | image_tag: class: 'kc-product__media-image', loading: 'eager', sizes: '(max-width: 749px) 90vw, 50vw', widths: '400,560,760,960,1200,1600', alt: primary_media.alt | default: product.title }}
+            {{ primary_media | image_url: width: 1600 | image_tag: class: 'kc-product__media-image', loading: 'eager', sizes: '(max-width: 749px) 76vw, (max-width: 989px) 36vw, 460px', widths: '400,560,760,960,1200,1600', alt: primary_media.alt | default: product.title }}
           </div>
         {% else %}
           <div class="kc-ph kc-product__media-image">{{ 'product_page.ui.product_image' | t }}</div>
@@ -253,15 +253,6 @@
       <h2>{{ 'product_page.about_title' | t }}</h2>
       <div class="kc-product__story-text">{{ story_text }}</div>
     </div>
-    <div class="kc-product__story-media">
-      {% if story_image != blank %}
-        {{ story_image | image_url: width: 1600 | image_tag: class: 'kc-product__story-image', loading: 'lazy', sizes: '(max-width: 749px) 100vw, 50vw', widths: '400,560,760,960,1200,1600', alt: product.title }}
-      {% elsif product.featured_image != blank %}
-        {{ product.featured_image | image_url: width: 1600 | image_tag: class: 'kc-product__story-image', loading: 'lazy', sizes: '(max-width: 749px) 100vw, 50vw', widths: '400,560,760,960,1200,1600', alt: product.title }}
-      {% else %}
-        <div class="kc-ph kc-product__story-image">{{ 'product_page.ui.origin_image' | t }}</div>
-      {% endif %}
-    </div>
   </div>
 
   {% if review_count > 0 %}
@@ -283,7 +274,6 @@
     </div>
   </div>
   {% endif %}
-  </div>
 
   {% if related_collection != blank and related_collection.products_count > 0 %}
     <div class="kc-product__related">
@@ -296,7 +286,7 @@
             <article class="kc-product__related-card">
               <a href="{{ related_product.url }}" class="kc-product__related-media">
                 {% if related_product.featured_image != blank %}
-                  {{ related_product.featured_image | image_url: width: 900 | image_tag: class: 'kc-product__related-image', loading: 'lazy', sizes: '(max-width: 749px) 50vw, 400px', widths: '240,360,560,760,900', alt: related_product.title }}
+                  {{ related_product.featured_image | image_url: width: 900 | image_tag: class: 'kc-product__related-image', loading: 'lazy', sizes: '(max-width: 749px) 42vw, 320px', widths: '240,360,560,760,900', alt: related_product.title }}
                 {% else %}
                   <div class="kc-ph kc-product__related-image">{{ 'product_page.ui.product_image' | t }}</div>
                 {% endif %}
@@ -309,6 +299,68 @@
       </div>
     </div>
   {% endif %}
+<style>
+  /* Story is text-only: one column at every width. */
+  @media (min-width: 750px) { .kc-product__story { grid-template-columns: minmax(0, 1fr); } }
+  /* Desktop layout: balanced gallery, readable story, related cards inside the page. */
+  @media (min-width: 990px) {
+    .kc-product__split {
+      grid-template-columns: minmax(380px, 520px) minmax(0, 1fr);
+      min-height: 0;
+    }
+    .kc-product__media-main {
+      padding: 32px;
+      border-bottom: 0;
+    }
+    .kc-product__media-image {
+      border: 1px solid var(--color-line);
+    }
+    .kc-product__thumbs {
+      padding: 0 32px 32px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: transparent;
+    }
+    .kc-product__details {
+      padding: 40px 56px;
+      max-width: 720px;
+    }
+    .kc-product__story {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 64px;
+      padding: 48px 56px;
+    }
+    .kc-product__story-text {
+      max-width: 72ch;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .kc-product__story-image {
+      aspect-ratio: 4 / 3;
+      max-height: 380px;
+    }
+    .kc-product__reviews,
+    .kc-product__related {
+      padding: 40px 56px 48px;
+    }
+    .kc-product__related-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      overflow: visible;
+    }
+    .kc-product__related-card {
+      flex: 1 1 0;
+      min-width: 220px;
+      max-width: 300px;
+      width: auto;
+      padding: 12px;
+    }
+    .kc-product__related-image {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
 </section>
 
 {% javascript %}
@@ -913,6 +965,7 @@
       width: 220px;
     }
   }
+
 {% endstylesheet %}
 
 {% schema %}
