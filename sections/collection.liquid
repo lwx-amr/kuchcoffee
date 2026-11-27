@@ -97,7 +97,7 @@
 
           <a href="{{ product.url }}" class="kc-collection__media">
             {% if product.featured_image != blank %}
-              {{ product.featured_image | image_url: width: 640, height: 720, crop: 'center' | image_tag: class: 'kc-collection__image', loading: 'lazy', sizes: '(max-width: 749px) 44vw, 320px', widths: '180,240,360,480,640', alt: product.featured_image.alt | default: product.title }}
+              {{ product.featured_image | image_url: width: 640 | image_tag: class: 'kc-collection__image', loading: 'lazy', sizes: '(max-width: 749px) 44vw, 320px', widths: '240,360,480,640', alt: product.featured_image.alt | default: product.title }}
             {% else %}
               <div class="kc-ph kc-collection__image">{{ 'collection_page.product_image' | t }}</div>
             {% endif %}

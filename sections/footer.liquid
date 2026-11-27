@@ -47,11 +47,11 @@
           {% else %}
             <a href="{{ routes.all_products_collection_url }}" class="kc-footer__link">{{ 'general.all_products' | t }}</a>
             <a href="{{ routes.collections_url }}/espresso-beans" class="kc-footer__link">{{ 'categories_page.espresso_title' | t }}</a>
-            <a href="{{ routes.collections_url }}/single-origin" class="kc-footer__link">{{ 'categories_page.single_origin_title' | t }}</a>
+            {% if collections['single-origin'].id != blank %}<a href="{{ routes.collections_url }}/single-origin" class="kc-footer__link">{{ 'categories_page.single_origin_title' | t }}</a>{% endif %}
             <a href="{{ routes.collections_url }}/turkish-coffee" class="kc-footer__link">{{ 'categories_page.turkish_title' | t }}</a>
             <a href="{{ routes.collections_url }}/flavored-coffee" class="kc-footer__link">{{ 'categories_page.flavored_coffee_title' | t }}</a>
             <a href="{{ routes.collections_url }}/equipment" class="kc-footer__link">{{ 'categories_page.equipment_title' | t }}</a>
-            <a href="{{ routes.collections_url }}/bundles" class="kc-footer__link">{{ 'categories_page.bundles_title' | t }}</a>
+            {% if collections['bundles'].id != blank %}<a href="{{ routes.collections_url }}/bundles" class="kc-footer__link">{{ 'categories_page.bundles_title' | t }}</a>{% endif %}
           {% endif %}
         </div>
 

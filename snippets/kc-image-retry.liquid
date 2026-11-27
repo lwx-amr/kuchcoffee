@@ -1,0 +1,33 @@
+{% comment %}
+  Retries store images that fail to load (for example while Shopify's CDN is
+  still generating a resized copy of a newly uploaded photo). Each failed image
+  is reloaded up to 3 times with a short back-off, falling back to a plain
+  width-only URL without srcset. Runs in <head> so it catches early failures.
+{% endcomment %}
+<script>
+  (function () {
+    var MAX = 3;
+    document.addEventListener('error', function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      var src = img.currentSrc || img.src || '';
+      if (src.indexOf('/cdn/shop/') === -1 && src.indexOf('cdn.shopify.com') === -1) return;
+      var n = parseInt(img.getAttribute('data-kc-retry') || '0', 10);
+      if (n >= MAX) return;
+      img.setAttribute('data-kc-retry', String(n + 1));
+      setTimeout(function () {
+        try {
+          var url = new URL(src, location.href);
+          var w = url.searchParams.get('width') || '800';
+          url.search = '';
+          url.searchParams.set('width', w);
+          url.searchParams.set('kcr', String(n + 1));
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+          img.loading = 'eager';
+          img.src = url.toString();
+        } catch (err) {}
+      }, 300 * (n + 1));
+    }, true);
+  })();
+</script>

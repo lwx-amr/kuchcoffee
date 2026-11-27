@@ -12,10 +12,12 @@
   @param {string}      [fb_names]   - "A|B|C" placeholder names
   @param {string}      [fb_tags]    - "#1|#2|" placeholder tags (same order)
   @param {string}      [fb_prices]  - "$18|$24|$20"
+  @param {number}      [limit]      - how many products to show (default 3)
 {% enddoc %}
 
 {% liquid
   assign variant = variant | default: 'default'
+  assign max = limit | default: 3
 
   assign target_url = see_all_url
   if target_url == blank and collection != blank
@@ -42,8 +44,8 @@
   </div>
 
   <div class="kc-home__group-row">
-    {% if real_count >= 3 %}
-      {% for product in collection.products limit: 3 %}
+    {% if real_count >= max %}
+      {% for product in collection.products limit: max %}
         {% render 'kc-product-card', product: product %}
       {% endfor %}
     {% else %}

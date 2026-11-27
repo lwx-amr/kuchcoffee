@@ -145,7 +145,8 @@
      variant: 'default',
      fb_names: 'Grand Bazaar Blend|Ethiopia Yirgacheffe|Dark Roast Espresso',
      fb_tags: '#1|#2|#3',
-     fb_prices: '$18|$24|$20' %}
+     fb_prices: '$18|$24|$20',
+     limit: section.settings.best_selling_count %}
 
   {% render 'kc-product-row',
      title: title_espresso_beans,
@@ -155,6 +156,7 @@
      fb_tags: '|Popular|',
      fb_prices: '$20|$21|$28' %}
 
+  {% if section.settings.show_single_origin %}
   {% render 'kc-product-row',
      title: title_single_origin,
      collection: section.settings.single_origin_collection,
@@ -162,6 +164,7 @@
      fb_names: 'Ethiopia Yirgacheffe|Colombia Huila|Kenya AA',
      fb_tags: 'New||',
      fb_prices: '$24|$22|$26' %}
+  {% endif %}
 
   {% render 'kc-product-row',
      title: title_turkish_coffee,
@@ -179,6 +182,7 @@
      fb_tags: 'Hazelnut|New|',
      fb_prices: '$20|$20|$21' %}
 
+  {% if section.settings.show_bundles %}
   {% # Bundles (dark ink, pattern, rail) %}
   <div class="kc-home__bundles kc-home__pattern">
     <div class="kc-home__bundles-head">
@@ -213,6 +217,8 @@
       {% endif %}
     </div>
   </div>
+
+  {% endif %}
 
   {% # ───── EQUIPMENT ───── %}
   {% render 'kc-product-row',
@@ -923,10 +929,13 @@
 
     { "type": "header", "content": "Product groups" },
     { "type": "collection", "id": "best_selling_collection", "label": "Best Selling" },
+    { "type": "range", "id": "best_selling_count", "label": "Best Selling products to show", "min": 3, "max": 6, "step": 1, "default": 4 },
     { "type": "collection", "id": "espresso_collection", "label": "Espresso Beans" },
+    { "type": "checkbox", "id": "show_single_origin", "label": "Show Single Origin row", "default": false },
     { "type": "collection", "id": "single_origin_collection", "label": "Single Origin" },
     { "type": "collection", "id": "turkish_collection", "label": "Turkish Coffee" },
     { "type": "collection", "id": "flavored_coffee_collection", "label": "Flavored coffee" },
+    { "type": "checkbox", "id": "show_bundles", "label": "Show Bundles row", "default": false },
     { "type": "collection", "id": "bundles_collection", "label": "Bundles collection" },
     { "type": "collection", "id": "equipment_collection", "label": "Equipment" },
 
