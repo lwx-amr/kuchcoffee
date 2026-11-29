@@ -37,6 +37,11 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   color: var(--color-mid);
 }
 .kc-tag--gold { color: var(--color-gold); }
+@media (min-width: 750px) {
+  .kc-tag { font-size: 12px; color: var(--color-ink-soft); }
+  .kc-tag--gold { color: var(--color-gold); }
+  .kc-pill { font-size: 13px; padding: 7px 14px; }
+}
 
 /* Outlined pill button (wireframe .wf-btn) */
 .kc-btn {

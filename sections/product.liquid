@@ -164,6 +164,7 @@
                       checked
                     {% endif %}
                     data-option-position="{{ option.position }}"
+                    {% unless product.available %}disabled{% endunless %}
                   >
                   <label class="kc-pill" for="option-{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">{{ value }}</label>
                 {% endfor %}
@@ -192,6 +193,7 @@
                   name="properties[{{ spice_label }}]"
                   value="{{ value | escape }}"
                   data-extra-input
+                  {% unless product.available %}disabled{% endunless %}
                 >
                 <label class="kc-pill" for="spice-{{ section.id }}-{{ forloop.index0 }}">{{ value }}</label>
               {% endfor %}
@@ -204,7 +206,7 @@
           <span class="kc-tag">{{ 'product_page.quantity' | t }}</span>
           <label class="kc-product__qty" for="product-qty-{{ section.id }}">
             <span class="kc-sr">{{ 'product_page.quantity' | t }}</span>
-            <button class="kc-product__qty-btn" type="button" data-product-qty-change="-1" aria-label="{{ 'product_page.decrease_quantity' | t }}">
+            <button class="kc-product__qty-btn" type="button" data-product-qty-change="-1" {% unless product.available %}disabled{% endunless %} aria-label="{{ 'product_page.decrease_quantity' | t }}">
               −
             </button>
             <input
@@ -216,8 +218,9 @@
               min="1"
               inputmode="numeric"
               data-product-qty
+              {% unless product.available %}disabled{% endunless %}
             >
-            <button class="kc-product__qty-btn" type="button" data-product-qty-change="1" aria-label="{{ 'product_page.increase_quantity' | t }}">
+            <button class="kc-product__qty-btn" type="button" data-product-qty-change="1" {% unless product.available %}disabled{% endunless %} aria-label="{{ 'product_page.increase_quantity' | t }}">
               +
             </button>
           </label>
@@ -435,8 +438,9 @@
     }
     .kc-product__story-text {
       max-width: calc(72 * var(--kc-ch, 1ch));
-      font-size: 16px;
-      line-height: 1.7;
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--color-ink-soft);
     }
     .kc-product__story-image {
       aspect-ratio: 4 / 3;
@@ -516,6 +520,8 @@
           const available = variants.some((item) => item.available && item.options.every((value, i) => candidate[i] == null || value === candidate[i]));
           const label = input.nextElementSibling;
           if (label) label.classList.toggle('is-unavailable', !available);
+          const everAvailable = variants.some((item) => item.available && item.options[index] === input.value);
+          input.disabled = !everAvailable;
         });
       };
 
@@ -523,6 +529,7 @@
       const getMissingGroups = () => Array.from(optionGroups).filter((group) => !group.querySelector('input:checked'));
 
       const refreshHints = () => {
+        if (!productAvailable) return;
         const anyChosen = Array.from(optionInputs).concat(Array.from(extraInputs)).some((input) => input.checked);
         optionGroups.forEach((group) => {
           const missing = !group.querySelector('input:checked');
@@ -535,6 +542,7 @@
       };
 
       const promptMissing = (scroll) => {
+        if (!productAvailable) return false;
         const missing = getMissingGroups();
         missing.forEach((group) => {
           const hint = group.querySelector('[data-option-hint]');
@@ -707,7 +715,7 @@
 
       section.addEventListener('click', (event) => {
         const trigger = event.target.closest('[data-product-qty-change]');
-        if (!trigger || !qtyInput) return;
+        if (!trigger || !qtyInput || qtyInput.disabled) return;
 
         const delta = parseInt(trigger.dataset.productQtyChange, 10);
         let currentValue = parseInt(qtyInput.value, 10);
@@ -887,6 +895,16 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
+  .kc-product__option-input:disabled + .kc-pill {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .kc-product__option-input:disabled + .kc-pill:hover { border-color: var(--color-line); }
+  .kc-product__qty:has(:disabled) {
+    opacity: 0.5;
+  }
+  .kc-product__qty-btn:disabled,
+  .kc-product__qty-input:disabled { cursor: not-allowed; }
   .kc-pill.is-unavailable {
     color: var(--color-mid);
     text-decoration: line-through;
@@ -1161,8 +1179,9 @@
 
   @media (min-width: 750px) {
     .kc-product__breadcrumb {
-      padding: 8px 40px;
-      font-size: 10px;
+      padding: 10px 40px;
+      font-size: 13px;
+      color: var(--color-ink-soft);
     }
     .kc-product__split {
       grid-template-columns: minmax(300px, 36vw) minmax(0, 1fr);
@@ -1182,13 +1201,13 @@
       margin-top: 10px;
     }
     .kc-product__rating-text {
-      font-size: 11px;
+      font-size: 13px;
     }
     .kc-product__price {
       font-size: 28px;
     }
     .kc-product__price-compare {
-      font-size: 12px;
+      font-size: 16px;
     }
     .kc-product__chip-row,
     .kc-product__option-row {
@@ -1196,8 +1215,20 @@
       margin-top: 8px;
     }
     .kc-product__grind-guide {
-      font-size: 10px;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--color-ink-soft);
     }
+    .kc-product__details .kc-tag {
+      font-size: 12px;
+      color: var(--color-ink-soft);
+    }
+    .kc-product__option-row .kc-pill {
+      padding: 8px 16px;
+      font-size: 14px;
+    }
+    .kc-product__soldout { font-size: 16px; }
+    .kc-product__review-text { color: var(--color-ink-soft); }
     .kc-product__actions {
       margin-top: 18px;
     }
