@@ -233,9 +233,28 @@
               <div>{{ guide_line }}</div>
             {% endif %}
           {% endfor %}
-          <div>✦ {{ 'product_page.perks.delivery' | t }}</div>
+          <div class="kc-product__perk">
+            {% # Delivery truck %}
+            <svg class="kc-product__perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 6.5h11v9.5H2z"/>
+              <path d="M13 9.5h4.2l3.3 3.6v2.9H13"/>
+              <circle cx="6" cy="17.5" r="1.8"/>
+              <circle cx="17" cy="17.5" r="1.8"/>
+            </svg>
+            <span>{{ 'product_page.perks.delivery' | t }}</span>
+          </div>
           {% unless product.type == 'Equipment' or product.type == 'Package' %}
-            <div>◈ {{ 'product_page.perks.fresh_ground' | t }}</div>
+            <div class="kc-product__perk">
+              {% # Manual coffee grinder %}
+              <svg class="kc-product__perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 7V3.5h5"/>
+                <circle cx="17.8" cy="3.5" r="1"/>
+                <path d="M7 7h10l-1 3H8z"/>
+                <path d="M7.5 10h9v10.5h-9z"/>
+                <path d="M10.5 14.5h3"/>
+              </svg>
+              <span>{{ 'product_page.perks.fresh_ground' | t }}</span>
+            </div>
           {% endunless %}
         </div>
 
@@ -974,6 +993,17 @@
     font-family: var(--font-mono--family);
     font-size: 9px;
     color: var(--color-mid);
+  }
+  .kc-product__perk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .kc-product__perk-icon {
+    flex: none;
+    width: max(18px, 1.6em);
+    height: max(18px, 1.6em);
+    color: var(--color-gold);
   }
   .kc-product__actions {
     display: flex;
