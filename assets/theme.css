@@ -240,19 +240,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .kc-pcard .kc-fav--card { top: 16px; inset-inline-end: 16px; }
 @media (min-width: 750px) { .kc-pcard .kc-fav--card { top: 20px; inset-inline-end: 20px; width: 30px; height: 30px; } }
 
-/* Full-bleed section backgrounds (search page).
-   .shopify-section constrains children to the page column, which leaves
-   body-coloured bands at the viewport edges on wide screens. Paint the
-   section's root background on the wrapper so it reaches the edges, and
-   stretch the inner ink hero band horizontally with the shadow/clip trick. */
-.shopify-section:has(> .kc-search) {
-  background: #fff;
-}
-.kc-search__hero {
-  box-shadow: 0 0 0 100vmax var(--color-ink);
-  clip-path: inset(0 -100vmax);
-}
-
 /* Keep the footer pinned to the bottom of the viewport on short pages.
    The body is a min-height:100svh flex column; push the footer's section
    wrapper (not just the footer element) to the end. */
