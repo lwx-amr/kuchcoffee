@@ -392,6 +392,12 @@
       border-bottom: 0;
     }
   }
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-header__drawer-label { font-size: 13px; }
+    .kc-lang__btn { font-size: 13px; }
+    .kc-lang__btn[lang="ar"] { font-size: 15px; }
+  }
 {% endstylesheet %}
 
 <script>

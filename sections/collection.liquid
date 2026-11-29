@@ -96,8 +96,8 @@
     gap: 5px;
     margin-top: 12px;
     font-family: var(--font-mono--family);
-    font-size: 8px;
-    color: var(--color-cream-mute);
+    font-size: 11px;
+    color: var(--color-cream-soft);
   }
   .kc-collection__meta {
     padding: 10px 20px;
@@ -107,7 +107,7 @@
     align-items: center;
     gap: 10px;
     font-family: var(--font-mono--family);
-    font-size: 8px;
+    font-size: 11px;
     color: var(--color-mid);
   }
   .kc-collection__sort {
@@ -156,6 +156,13 @@
     .kc-collection__pagination {
       padding: 22px 40px 28px;
     }
+  }
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-collection__breadcrumb { font-size: 14px; color: var(--color-cream-soft); }
+    .kc-collection__breadcrumb a { color: var(--color-cream); }
+    .kc-collection__meta { font-size: 14px; color: var(--color-ink-soft); }
+    .kc-collection__sort { padding: 6px 12px; }
   }
 {% endstylesheet %}
 

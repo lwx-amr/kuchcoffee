@@ -121,7 +121,7 @@
   }
   .kc-about__value-num {
     font-family: var(--font-mono--family);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--color-gold);
     letter-spacing: 0.08em;
     margin-bottom: 10px;
@@ -176,7 +176,7 @@
   }
   .kc-about__channel-label {
     font-family: var(--font-mono--family);
-    font-size: 9px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-gold);
@@ -186,7 +186,7 @@
   }
   .kc-about__channel-note {
     font-family: var(--font-mono--family);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--color-cream-mute);
     margin-top: 4px;
   }
@@ -210,6 +210,12 @@
       padding: 36px 32px;
       align-items: center;
     }
+  }
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-about__value-num { font-size: 13px; }
+    .kc-about__channel-label { font-size: 13px; }
+    .kc-about__channel-note { font-size: 14px; }
   }
 {% endstylesheet %}
 

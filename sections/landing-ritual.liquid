@@ -577,7 +577,7 @@
   .kc-home__trust-item > span:not(.kc-home__trust-icon) {
     display: block;
     font-family: var(--font-mono--family);
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.4;
     color: var(--color-ink);
     white-space: pre-line;
@@ -624,7 +624,7 @@
   }
   .kc-home__testimonial-author {
     font-family: var(--font-mono--family);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--color-cream-mute);
     margin-top: 6px;
   }
@@ -805,6 +805,11 @@
 
     .kc-home__newsletter { padding: 36px 40px; }
     .kc-home__newsletter-title { font-size: 32px; }
+  }
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-home__testimonial-author { font-size: 13px; }
+    .kc-home__newsletter-message { font-size: 14px; }
   }
 {% endstylesheet %}
 

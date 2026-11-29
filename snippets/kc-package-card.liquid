@@ -168,7 +168,7 @@
     background: var(--color-gold);
     color: #fff;
     font-family: var(--font-mono--family);
-    font-size: 9px;
+    font-size: 11px;
     padding: 2px 6px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -239,5 +239,11 @@
     .kc-pkg { width: 220px; padding: 16px; }
     .kc-pkg__name { font-size: 18px; }
     .kc-pkg__btn { font-size: 14px; }
+  }
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-pkg__tag { font-size: 11px; }
+    .kc-pkg__price-was { font-size: 14px; }
+    .kc-pkg__price-prefix { font-size: 13px; }
   }
 {% endstylesheet %}

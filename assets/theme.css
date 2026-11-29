@@ -31,14 +31,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 /* Eyebrow / section label — mono uppercase */
 .kc-tag {
   font-family: var(--font-mono--family);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-mid);
 }
 .kc-tag--gold { color: var(--color-gold); }
 @media (min-width: 750px) {
-  .kc-tag { font-size: 12px; color: var(--color-ink-soft); }
+  .kc-tag { font-size: 13px; color: var(--color-ink-soft); }
   .kc-tag--gold { color: var(--color-gold); }
   .kc-pill { font-size: 13px; padding: 7px 14px; }
 }
@@ -420,7 +420,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   background: var(--color-gold);
   color: #fff;
   font-family: var(--font-mono--family);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   padding: 2px 6px;
   text-transform: uppercase;
@@ -479,6 +479,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 
 @media (min-width: 750px) {
   .kc-pcard { padding: 12px; }
+  .kc-pcard__tag { font-size: 12px; padding: 3px 8px; }
   .kc-pcard__name { font-size: 21px; }
   .kc-pcard__price-prefix { font-size: 13px; }
   .kc-pcard__price-value { font-size: 18px; }

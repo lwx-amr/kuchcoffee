@@ -793,7 +793,7 @@
     padding: 7px 16px;
     border-bottom: 1px solid var(--color-line);
     font-family: var(--font-mono--family);
-    font-size: 8px;
+    font-size: 11px;
     color: var(--color-mid);
     letter-spacing: 0.04em;
   }
@@ -862,7 +862,7 @@
   }
   .kc-product__rating-text {
     font-family: var(--font-mono--family);
-    font-size: 9px;
+    font-size: 11px;
     color: var(--color-mid);
   }
   .kc-product__soldout {
@@ -924,7 +924,7 @@
   }
   .kc-product__price-compare {
     font-family: var(--font-mono--family);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--color-mid);
     text-decoration: line-through;
   }
@@ -967,7 +967,7 @@
     flex-direction: column;
     gap: 6px;
     font-family: var(--font-mono--family);
-    font-size: 9px;
+    font-size: 11px;
     color: var(--color-mid);
   }
   .kc-product__perk {
@@ -1216,6 +1216,11 @@
     }
   }
 
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-product__breadcrumb { font-size: 14px; }
+    .kc-product__price-compare { font-size: 16px; }
+  }
 {% endstylesheet %}
 
 {% schema %}

@@ -47,8 +47,12 @@
   }
   .kc-footer-min__legal {
     font-family: var(--font-mono--family);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--color-cream-mute);
+  }
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-footer-min__legal { font-size: 13px; }
   }
 {% endstylesheet %}
 

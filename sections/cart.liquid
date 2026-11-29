@@ -233,7 +233,7 @@
   .kc-cart__item-price-compare {
     margin: 0;
     font-family: var(--font-mono--family);
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.04em;
     color: var(--color-mid);
   }
@@ -471,7 +471,7 @@
 
   .kc-cart__note span {
     font-family: var(--font-mono--family);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--color-mid);
@@ -505,7 +505,7 @@
   }
 
   .kc-cart__secure {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .kc-cart__payments {
@@ -541,6 +541,13 @@
     .kc-cart__title {
       font-size: 40px;
     }
+  }
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-cart__item-price-compare { font-size: 13px; }
+    .kc-cart__item-link { font-size: 14px; }
+    .kc-cart__note span { font-size: 13px; }
+    .kc-cart__secure { font-size: 13px; }
   }
 {% endstylesheet %}
 

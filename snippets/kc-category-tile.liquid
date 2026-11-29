@@ -138,14 +138,14 @@
   .kc-category-tile__count {
     margin-top: 4px;
     font-family: var(--font-mono--family);
-    font-size: 7px;
+    font-size: 11px;
     color: var(--color-gold);
     text-transform: uppercase;
     letter-spacing: 0.12em;
   }
   .kc-category-tile--wide .kc-category-tile__count {
     margin-top: 6px;
-    font-size: 8px;
+    font-size: 11px;
   }
   @media (min-width: 750px) {
     .kc-category-tile {
@@ -170,5 +170,11 @@
     .kc-category-tile--wide .kc-category-tile__count {
       font-size: 10px;
     }
+  }
+  /* Readability floor on desktop (small labels, breadcrumbs, meta). */
+  @media (min-width: 750px) {
+    .kc-category-tile__subtitle { font-size: 14px; }
+    .kc-category-tile__count,
+    .kc-category-tile--wide .kc-category-tile__count { font-size: 12px; }
   }
 {% endstylesheet %}
