@@ -17,16 +17,21 @@
   assign story_text = product.metafields.custom.origin_story.value | default: product.metafields.custom.origin_story
   assign story_image = product.metafields.custom.origin_image.value | default: product.metafields.custom.origin_image
 
-  # Breadcrumb shows the product's own category (e.g. Turkish Coffee), not a
-  # merchandising list like Best Selling. Match the collection to the product type.
-  assign type_handle = product.type | handleize
-  if type_handle != blank
-    for product_collection in product.collections
-      if product_collection.handle == type_handle
-        assign breadcrumb_group = product_collection
-        break
-      endif
-    endfor
+  # Category = the product's type collection, found by handle. Handles never
+  # change with language; product.type is translated (e.g. "قهوة تركي" on /ar),
+  # so never compare product.type to English words.
+  assign kc_category_handles = 'turkish-coffee,espresso-beans,single-origin,flavored-coffee,equipment,bundles' | split: ','
+  assign kc_category = ''
+  for product_collection in product.collections
+    if kc_category_handles contains product_collection.handle
+      assign kc_category = product_collection.handle
+      assign breadcrumb_group = product_collection
+      break
+    endif
+  endfor
+  assign kc_is_turkish = false
+  if kc_category == 'turkish-coffee'
+    assign kc_is_turkish = true
   endif
 
   if breadcrumb_group == blank and product.collections != blank
@@ -222,7 +227,7 @@
         {% endfor %}
         {% endfor %}
 
-        {% if product.type == 'Turkish Coffee' %}
+        {% if kc_is_turkish %}
           {% assign spice_label = 'product_page.spice.label' | t %}
           {% assign spice_label_lower = spice_label | downcase %}
           {% assign spice_plain = 'product_page.spice.plain' | t %}
@@ -350,7 +355,7 @@
             </svg>
             <span>{{ 'product_page.perks.delivery' | t }}</span>
           </div>
-          {% unless product.type == 'Equipment' or product.type == 'Package' %}
+          {% unless kc_category == 'equipment' or kc_category == 'bundles' %}
             <div class="kc-product__perk">
               {% # Manual coffee grinder %}
               <svg class="kc-product__perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -504,10 +509,11 @@
       <div class="kc-product__related-row kc-pcard-grid">
         {% assign related_shown = 0 %}
         {% for related_product in related_collection.products %}
-          {% if related_product.id != product.id and related_product.available and related_product.type != 'Equipment' and related_shown < 4 %}
+          {% assign related_handles = related_product.collections | map: 'handle' %}
+          {% if related_product.id != product.id and related_product.available and related_shown < 4 %}{% unless related_handles contains 'equipment' %}
             {% render 'kc-product-card', product: related_product %}
             {% assign related_shown = related_shown | plus: 1 %}
-          {% endif %}
+          {% endunless %}{% endif %}
         {% endfor %}
       </div>
     </div>
