@@ -175,6 +175,31 @@
         {% endfor %}
         {% endfor %}
 
+        {% if product.type == 'Turkish Coffee' %}
+          {% assign spice_label = 'product_page.spice.label' | t %}
+          {% assign spice_label_lower = spice_label | downcase %}
+          {% assign spice_plain = 'product_page.spice.plain' | t %}
+          {% assign spice_spiced = 'product_page.spice.spiced' | t %}
+          {% assign spice_values = spice_plain | append: '|' | append: spice_spiced | split: '|' %}
+          <fieldset class="kc-product__option-group" data-option-group data-extra-group>
+            <legend class="kc-tag">{{ spice_label }}</legend>
+            <div class="kc-product__option-row">
+              {% for value in spice_values %}
+                <input
+                  class="kc-product__option-input"
+                  type="radio"
+                  id="spice-{{ section.id }}-{{ forloop.index0 }}"
+                  name="properties[{{ spice_label }}]"
+                  value="{{ value | escape }}"
+                  data-extra-input
+                >
+                <label class="kc-pill" for="spice-{{ section.id }}-{{ forloop.index0 }}">{{ value }}</label>
+              {% endfor %}
+            </div>
+            <p class="kc-product__option-hint" data-option-hint role="status" hidden>{{ 'product_page.choose_option' | t: option: spice_label_lower }}</p>
+          </fieldset>
+        {% endif %}
+
         <div class="kc-product__input-group">
           <span class="kc-tag">{{ 'product_page.quantity' | t }}</span>
           <label class="kc-product__qty" for="product-qty-{{ section.id }}">
@@ -198,21 +223,18 @@
           </label>
         </div>
 
-        {% if grind_guide.size > 0 %}
-          <div class="kc-product__grind-guide">
-            {% for line in grind_guide %}
-              {% assign guide_line = line | strip %}
-              {% if guide_line != blank %}
-                <div>{{ guide_line }}</div>
-              {% endif %}
-            {% endfor %}
-          </div>
-        {% else %}
-          <div class="kc-product__grind-guide">
-            <div>◈ {{ 'product_page.trust.roasted' | t }}</div>
-            <div>◎ {{ 'product_page.trust.guarantee' | t }}</div>
-          </div>
-        {% endif %}
+        <div class="kc-product__grind-guide">
+          {% for line in grind_guide %}
+            {% assign guide_line = line | strip %}
+            {% if guide_line != blank %}
+              <div>{{ guide_line }}</div>
+            {% endif %}
+          {% endfor %}
+          <div>✦ {{ 'product_page.perks.delivery' | t }}</div>
+          {% unless product.type == 'Equipment' or product.type == 'Package' %}
+            <div>◈ {{ 'product_page.perks.fresh_ground' | t }}</div>
+          {% endunless %}
+        </div>
 
         <div class="kc-product__price-wrap">
           {% if current_variant != blank and current_variant.compare_at_price > current_variant.price %}
@@ -269,18 +291,6 @@
         >
           {{ 'product_page.buy_now' | t }}
         </button>
-        <ul class="kc-product__perks">
-          <li>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4h8v6.5h-8zM9.5 6.5h2.7l2.3 2.3v1.7h-5"/><circle cx="4.5" cy="11.5" r="1.3"/><circle cx="11.5" cy="11.5" r="1.3"/></svg>
-            <span>{{ 'product_page.perks.delivery' | t }}</span>
-          </li>
-          {% unless product.type == 'Equipment' or product.type == 'Package' %}
-            <li>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="8" cy="8" rx="4" ry="6" transform="rotate(30 8 8)"/><path d="M5.5 3.5c2 2.5 3 6 5 9"/></svg>
-              <span>{{ 'product_page.perks.fresh_ground' | t }}</span>
-            </li>
-          {% endunless %}
-        </ul>
         <div class="kc-product__feedback" aria-live="polite">
           <a href="{{ routes.cart_url }}" class="kc-product__cart-link" hidden data-product-cart-link>{{ 'product_page.check_cart' | t }}</a>
         </div>
@@ -469,14 +479,15 @@
       const optionGroups = section.querySelectorAll('.kc-product__option-group');
       const qtyInput = section.querySelector('[data-product-qty]');
       const priceFallback = priceNode ? priceNode.textContent : '';
-      const requiredOptionCount = optionGroups.length;
+      const extraInputs = section.querySelectorAll('[data-extra-input]');
+      const requiredOptionCount = Array.from(optionGroups).filter((group) => group.querySelector('[data-option-position]')).length;
       const buyNowButton = section.querySelector('[data-buy-now]');
 
       // Roast prompt: once a weight is picked, point the customer at whatever is still missing.
       const getMissingGroups = () => Array.from(optionGroups).filter((group) => !group.querySelector('input:checked'));
 
       const refreshHints = () => {
-        const anyChosen = Array.from(optionInputs).some((input) => input.checked);
+        const anyChosen = Array.from(optionInputs).concat(Array.from(extraInputs)).some((input) => input.checked);
         optionGroups.forEach((group) => {
           const missing = !group.querySelector('input:checked');
           const show = missing && anyChosen;
@@ -517,8 +528,26 @@
           const locale = buyNowButton.dataset.locale;
           buyNowButton.disabled = true;
           buyNowButton.textContent = buyNowButton.dataset.labelGoing;
+          const localeQuery = locale ? '?locale=' + encodeURIComponent(locale) : '';
+          if (extraInputs.length > 0 && productForm) {
+            // Permalinks can't carry line-item properties (e.g. Plain / Spiced): add, then check out.
+            fetch(productForm.getAttribute('action') + '.js', {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: new FormData(productForm)
+            })
+              .then((response) => {
+                if (!response.ok) throw new Error('Add to cart failed');
+                window.location.href = '/checkout' + localeQuery;
+              })
+              .catch(() => {
+                buyNowButton.textContent = buyNowButton.dataset.labelBuy;
+                updateForVariant();
+              });
+            return;
+          }
           // Cart permalink: checkout with only this item, in the shopper's language.
-          window.location.href = '/cart/' + variantIdInput.value + ':' + qty + (locale ? '?locale=' + encodeURIComponent(locale) : '');
+          window.location.href = '/cart/' + variantIdInput.value + ':' + qty + localeQuery;
         });
 
         // Coming back from checkout (browser back button) should show a usable button again.
@@ -585,7 +614,7 @@
 
         refreshHints();
 
-        if (selectedCount < requiredOptionCount) {
+        if (selectedCount < requiredOptionCount || getMissingGroups().length > 0) {
           if (variantIdInput) variantIdInput.value = '';
 
           // Keep both buttons dimmed until weight and roast (every option) are chosen.
@@ -652,7 +681,7 @@
         qtyInput.value = currentValue;
       });
 
-      optionInputs.forEach((input) => {
+      Array.from(optionInputs).concat(Array.from(extraInputs)).forEach((input) => {
         input.addEventListener('change', () => {
           updateForVariant();
           promptMissing(false);
@@ -857,29 +886,6 @@
     display: flex;
     gap: 6px;
     margin-top: 16px;
-  }
-  .kc-product__perks {
-    list-style: none;
-    margin: 14px 0 0;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    border: 1px solid var(--color-line);
-    border-radius: var(--style-border-radius-inputs, 6px);
-    background: #fff;
-    font-size: 13px;
-    line-height: 1.35;
-    color: var(--color-ink);
-  }
-  .kc-product__perks li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .kc-product__perks svg {
-    flex: none;
-    color: var(--color-gold);
   }
   .kc-product__qty {
     display: grid;

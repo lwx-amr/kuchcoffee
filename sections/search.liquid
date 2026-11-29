@@ -43,7 +43,8 @@
         </div>
 
         {% paginate search.results by 20 %}
-          <div class="kc-search__grid">
+          <div data-infinite="search-{{ section.id }}">
+          <div class="kc-search__grid" data-infinite-items>
             {% for result in search.results %}
               {% if result.object_type == 'product' %}
                 <article class="kc-search__card">
@@ -69,8 +70,11 @@
             {% endfor %}
           </div>
 
-          <div class="kc-search__pagination">
-            {{ paginate | default_pagination }}
+          {% if paginate.next %}
+            <div class="kc-search__pagination kc-infinite-pager" data-infinite-pager>
+              <a href="{{ paginate.next.url }}" class="kc-btn" data-infinite-next>{{ 'collection_page.load_more' | t }}</a>
+            </div>
+          {% endif %}
           </div>
         {% endpaginate %}
       {% endif %}
@@ -203,28 +207,6 @@
   }
   .kc-search__pagination {
     margin-top: 20px;
-  }
-  .kc-search__pagination .pagination {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .kc-search__pagination .page,
-  .kc-search__pagination .prev,
-  .kc-search__pagination .next {
-    display: inline-flex;
-    min-width: 34px;
-    min-height: 34px;
-    align-items: center;
-    justify-content: center;
-    padding: 0 10px;
-    border: 1px solid var(--color-line);
-    border-radius: var(--style-border-radius-inputs);
-  }
-  .kc-search__pagination .current {
-    background: var(--color-ink);
-    color: var(--color-cream);
-    border-color: var(--color-ink);
   }
   @media (min-width: 750px) {
     .kc-search__hero {

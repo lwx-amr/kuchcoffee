@@ -39,7 +39,8 @@
       </div>
     </div>
 
-    <div class="kc-collection__grid">
+    <div data-infinite="collection-{{ section.id }}">
+    <div class="kc-collection__grid" data-infinite-items>
       {% for product in collection.products %}
         {% liquid
           assign price_variant = product.selected_or_first_available_variant
@@ -142,13 +143,12 @@
       {% endfor %}
     </div>
 
-    {% if paginate.pages > 1 %}
-      <div class="kc-collection__pagination">
-        {% if paginate.next %}
-          <a href="{{ paginate.next.url }}" class="kc-btn">{{ 'collection_page.load_more' | t }}</a>
-        {% endif %}
+    {% if paginate.next %}
+      <div class="kc-collection__pagination kc-infinite-pager" data-infinite-pager>
+        <a href="{{ paginate.next.url }}" class="kc-btn" data-infinite-next>{{ 'collection_page.load_more' | t }}</a>
       </div>
     {% endif %}
+    </div>
   {% endpaginate %}
 </section>
 

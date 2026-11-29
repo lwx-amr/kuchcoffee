@@ -361,3 +361,23 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 [dir="rtl"] {
   --kc-ch: 0.5em;
 }
+
+/* Infinite scroll pager (assets/kc-infinite-scroll.js).
+   With JS the "Load more" link is hidden and a small spinner shows while the
+   next page loads; if loading fails the link comes back as a fallback. */
+.kc-infinite-pager { text-align: center; }
+.kc-infinite-pager.is-auto [data-infinite-next] { display: none; }
+.kc-infinite-pager.is-auto { min-height: 48px; display: flex; align-items: center; justify-content: center; }
+.kc-infinite-pager.is-auto.is-loading::after {
+  content: '';
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-line);
+  border-top-color: var(--color-gold);
+  border-radius: 50%;
+  animation: kc-infinite-spin 700ms linear infinite;
+}
+@keyframes kc-infinite-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .kc-infinite-pager.is-auto.is-loading::after { animation-duration: 2s; }
+}

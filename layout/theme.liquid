@@ -64,6 +64,9 @@
     {% # Client-side favourites (localStorage-backed wishlist) %}
     <script src="{{ 'kc-favourites.js' | asset_url }}" defer></script>
 
+    {% # Auto-load the next page of collections, search and blog lists %}
+    <script src="{{ 'kc-infinite-scroll.js' | asset_url }}" defer></script>
+
     {{ content_for_header }}
   <script>
     window.kcMoneyFormat = {{ shop.money_format | json }};

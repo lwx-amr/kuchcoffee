@@ -200,6 +200,11 @@
     "quantity": "الكمية",
     "sold_out": "خلصت",
     "about_title": "عن القهوة دي",
+    "spice": {
+      "label": "النوع",
+      "plain": "سادة",
+      "spiced": "محوّج"
+    },
     "perks": {
       "delivery": "التوصيل خلال 24 ساعة",
       "fresh_ground": "بنطحن قهوتك فريش قبل ما الأوردر يتحرك"
@@ -207,10 +212,6 @@
     "reviews_title": "التقييمات",
     "write_review": "اكتب تقييمك ←",
     "related_title": "ممكن يعجبك كمان",
-    "trust": {
-      "roasted": "بنحمّص طازة كل أسبوع",
-      "guarantee": "ضمان 30 يوم"
-    },
     "ui": {
       "product_image": "صورة المنتج",
       "origin_image": "صورة بلد المنشأ"

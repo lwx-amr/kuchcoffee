@@ -8,6 +8,8 @@
 <h1>{{ blog.title }}</h1>
 
 {% paginate blog.articles by 5 %}
+  <div data-infinite="blog-{{ section.id }}">
+  <div data-infinite-items>
   {% for article in blog.articles %}
     <div>
       {% if article.image %}
@@ -21,10 +23,14 @@
       <p>{{ article.excerpt }}</p>
     </div>
   {% endfor %}
+  </div>
 
-  {%- if paginate.pages > 1 -%}
-    {{- paginate | default_pagination -}}
-  {%- endif -%}
+  {% if paginate.next %}
+    <div class="kc-infinite-pager" data-infinite-pager>
+      <a href="{{ paginate.next.url }}" class="kc-btn" data-infinite-next>{{ 'collection_page.load_more' | t }}</a>
+    </div>
+  {% endif %}
+  </div>
 {% endpaginate %}
 
 {% schema %}

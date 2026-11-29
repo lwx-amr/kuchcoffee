@@ -209,6 +209,11 @@
     "quantity": "Quantity",
     "sold_out": "Sold out",
     "about_title": "About this coffee",
+    "spice": {
+      "label": "Type",
+      "plain": "Plain",
+      "spiced": "Spiced (Mahwag)"
+    },
     "perks": {
       "delivery": "Delivered within 24 hours",
       "fresh_ground": "Freshly ground right before your order ships"
@@ -216,10 +221,6 @@
     "reviews_title": "Reviews",
     "write_review": "Write one →",
     "related_title": "You may also like",
-    "trust": {
-      "roasted": "Roasted fresh weekly",
-      "guarantee": "30-day guarantee"
-    },
     "ui": {
       "product_image": "Product image",
       "origin_image": "Origin image"
