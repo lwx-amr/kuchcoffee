@@ -127,12 +127,11 @@
           if (media) {
             if (p.featured_image) {
               var img = document.createElement('img');
-              img.className = 'kc-collection__image';
+              img.className = 'kc-pcard__image';
               img.loading = 'lazy';
               img.src = p.featured_image;
               img.alt = p.title || '';
-              media.innerHTML = '';
-              media.appendChild(img);
+              media.replaceWith(img);
             } else {
               media.textContent = p.title || '';
             }
@@ -145,8 +144,9 @@
           if (price) {
             var min = typeof p.price_min === 'number' ? p.price_min : p.price;
             var varies = typeof p.price_varies === 'boolean' ? p.price_varies : (p.price_min !== p.price_max);
-            var fromLabel = grid.getAttribute('data-kc-from-label') || '__PRICE__';
-            price.textContent = varies ? fromLabel.replace('__PRICE__', formatMoney(min)) : formatMoney(p.price);
+            price.textContent = formatMoney(varies ? min : p.price);
+            var prefix = node.querySelector('[data-fav-price-prefix]');
+            if (prefix) prefix.hidden = !varies;
           }
 
           var btn = node.querySelector('[data-kc-fav]');

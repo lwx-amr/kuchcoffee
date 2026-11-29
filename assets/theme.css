@@ -236,7 +236,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .kc-fav[aria-pressed="true"] .kc-fav__icon--outline { display: none; }
 .kc-fav[aria-pressed="true"] .kc-fav__icon--filled { display: block; }
 /* Card variant sits just inside the media; use smaller offset. */
-.kc-fav--card { top: 8px; right: 8px; width: 24px; height: 24px; }
+.kc-fav--card { top: 8px; inset-inline-end: 8px; width: 24px; height: 24px; }
+.kc-pcard .kc-fav--card { top: 16px; inset-inline-end: 16px; }
+@media (min-width: 750px) { .kc-pcard .kc-fav--card { top: 20px; inset-inline-end: 20px; width: 30px; height: 30px; } }
 
 /* Full-bleed section backgrounds (search page).
    .shopify-section constrains children to the page column, which leaves
@@ -385,4 +387,107 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 @keyframes kc-infinite-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .kc-infinite-pager.is-auto.is-loading::after { animation-duration: 2s; }
+}
+
+/* ─── Unified product card (.kc-pcard) ───
+   One card design for home rows, collections, search, favourites and
+   "You may also like". Markup lives in snippets/kc-product-card.liquid. */
+.kc-pcard {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.kc-pcard__media {
+  position: relative;
+  display: block;
+  margin-bottom: 6px;
+}
+.kc-pcard__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.kc-pcard__tag {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 6px;
+  background: var(--color-gold);
+  color: #fff;
+  font-family: var(--font-mono--family);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  text-transform: uppercase;
+}
+.kc-pcard__name {
+  font-family: var(--font-primary--family);
+  font-size: 16px;
+  color: var(--color-ink);
+  line-height: 1.2;
+  margin-top: 4px;
+}
+.kc-pcard__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.kc-pcard__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.15;
+  font-family: var(--font-mono--family);
+  color: var(--color-ink);
+}
+.kc-pcard__price-prefix { font-size: 11px; color: var(--color-ink-soft); }
+.kc-pcard__price-value { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.kc-pcard__add {
+  font-family: var(--font-primary--family);
+  font-size: 14px;
+  padding: 4px 14px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--style-border-radius-inputs);
+  text-decoration: none;
+  transition: background 120ms, border-color 120ms;
+}
+.kc-pcard__add:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+.kc-pcard__add--demo { cursor: default; opacity: 0.7; }
+
+/* Grid of cards (collection, search, favourites, related). */
+.kc-pcard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 750px) {
+  .kc-pcard { padding: 12px; }
+  .kc-pcard__name { font-size: 21px; }
+  .kc-pcard__price-prefix { font-size: 13px; }
+  .kc-pcard__price-value { font-size: 18px; }
+  .kc-pcard__add { font-size: 16px; padding: 6px 18px; }
+  .kc-pcard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (min-width: 1200px) {
+  .kc-pcard-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

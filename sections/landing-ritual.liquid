@@ -9,9 +9,6 @@
   assign title_flavored_coffee = 'landing.collections.flavored_coffee' | t
 %}
 <style>
-  .kc-pcard__foot { align-items: flex-end; }
-  .kc-pcard__price { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; line-height: 1.15; }
-  .kc-pcard__price-value { white-space: nowrap; }
   [dir="rtl"] .kc-home__hero-title { font-size: clamp(40px, 9vw, 56px); line-height: 1; padding-bottom: 0.15em; }
   @media (min-width: 750px) { [dir="rtl"] .kc-home__hero-title { font-size: clamp(60px, 6vw, 92px); line-height: 1; } }
 </style>
@@ -519,91 +516,6 @@
     margin: 0 auto;
   }
 
-  /* ─── Product card (inside group row) ─── */
-  .kc-pcard {
-    flex: 1 1 0;
-    min-width: 0;
-    border: 1px solid var(--color-line);
-    background: #fff;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
-  .kc-pcard__media {
-    position: relative;
-    display: block;
-    margin-bottom: 6px;
-  }
-  .kc-pcard__image {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-  .kc-pcard__tag {
-    position: absolute;
-    top: 6px;
-    inset-inline-end: 6px;
-    background: var(--color-gold);
-    color: #fff;
-    font-family: var(--font-mono--family);
-    font-size: 9px;
-    letter-spacing: 0.05em;
-    padding: 2px 6px;
-    text-transform: uppercase;
-  }
-  .kc-pcard__name {
-    font-family: var(--font-primary--family);
-    font-size: 15px;
-    color: var(--color-ink);
-    line-height: 1.2;
-    margin-top: 4px;
-  }
-  .kc-pcard__foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .kc-pcard__price {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.15;
-    align-items: flex-start;
-    gap: 1px;
-    font-family: var(--font-mono--family);
-    color: var(--color-ink);
-  }
-  .kc-pcard__price-prefix {
-    font-size: 10px;
-    font-weight: 400;
-    opacity: 0.8;
-  }
-  .kc-pcard__price-value {
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .kc-pcard__addform { margin: 0; }
-  .kc-pcard__add {
-    font-family: var(--font-primary--family);
-    font-size: 13px;
-    padding: 3px 12px;
-    background: var(--color-ink);
-    color: var(--color-cream);
-    border: 1px solid var(--color-ink);
-    border-radius: var(--style-border-radius-inputs);
-    transition: background 120ms, color 120ms;
-  }
-  .kc-pcard__add:hover:not(:disabled) {
-    background: var(--color-gold);
-    border-color: var(--color-gold);
-  }
-  .kc-pcard__add:disabled { opacity: 0.5; cursor: not-allowed; }
-  .kc-pcard__add--demo { cursor: default; opacity: 0.7; }
 
   /* Bundles (dark ink, horizontal rail) */
   .kc-home__bundles {
@@ -838,12 +750,6 @@
       padding: 10px;
       scroll-snap-align: start;
     }
-    .kc-home__group-row .kc-pcard__name { font-size: 16px; }
-    .kc-home__group-row .kc-pcard__price-value { font-size: 14px; }
-    .kc-home__group-row .kc-pcard__add { font-size: 14px; padding: 4px 14px; }
-    .kc-pcard__foot {
-      flex-wrap: wrap;
-    }
   }
 
   @media (min-width: 750px) {
@@ -879,11 +785,6 @@
     .kc-home__group { padding: 24px 40px 12px; }
     .kc-home__group-row { gap: 16px; padding-bottom: 22px; }
     .kc-home__group-head h2, .kc-home__section-title { font-size: 28px; }
-    .kc-pcard { padding: 12px; }
-    .kc-pcard__name { font-size: 21px; }
-    .kc-pcard__price-prefix { font-size: 13px; opacity: 1; color: var(--color-ink-soft); }
-    .kc-pcard__price-value { font-size: 18px; }
-    .kc-pcard__add { font-size: 16px; padding: 6px 18px; }
     .kc-home__group-link { font-size: 18px; font-weight: 700; }
 
     .kc-home__bundles { padding: 28px 0 34px; }

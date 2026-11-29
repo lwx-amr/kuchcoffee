@@ -1,5 +1,7 @@
 {% doc %}
-  KuchCoffee product card for the homepage rows.
+  KuchCoffee product card — the one card design used on every product list
+  (home rows, collections, search, "You may also like"; favourites mirrors
+  this markup in its JS template).
   Layout matches the V1 Ritual wireframe: absolute tag top-right, image,
   name, footer with price + small "Buy" button.
 
@@ -140,7 +142,7 @@
   <div class="kc-pcard__foot">
     <span class="kc-pcard__price">
       {% if has_product %}
-        <span class="kc-pcard__price-prefix">{{ 'landing.ui.starting_from' | t }}</span>
+        {% if product.price_varies %}<span class="kc-pcard__price-prefix">{{ 'landing.ui.starting_from' | t }}</span>{% endif %}
         <span class="kc-pcard__price-value">{{ card_price_money }}</span>
       {% else %}
         <span class="kc-pcard__price-value">{{ card_price }}</span>

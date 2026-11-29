@@ -405,20 +405,12 @@
       <div class="kc-product__section-head">
         <h2>{{ 'product_page.related_title' | t }}</h2>
       </div>
-      <div class="kc-product__related-row">
-        {% for related_product in related_collection.products limit: 4 %}
-          {% if related_product.id != product.id %}
-            <article class="kc-product__related-card">
-              <a href="{{ related_product.url }}" class="kc-product__related-media">
-                {% if related_product.featured_image != blank %}
-                  {{ related_product.featured_image | image_url: width: 900 | image_tag: class: 'kc-product__related-image', loading: 'lazy', sizes: '(max-width: 749px) 42vw, 320px', widths: '240,360,560,760,900', alt: related_product.title }}
-                {% else %}
-                  <div class="kc-ph kc-product__related-image">{{ 'product_page.ui.product_image' | t }}</div>
-                {% endif %}
-              </a>
-              <a href="{{ related_product.url }}" class="kc-product__related-title">{{ related_product.title }}</a>
-              <div class="kc-product__related-price">{{ related_product.price | money_without_trailing_zeros }}</div>
-            </article>
+      <div class="kc-product__related-row kc-pcard-grid">
+        {% assign related_shown = 0 %}
+        {% for related_product in related_collection.products limit: 5 %}
+          {% if related_product.id != product.id and related_shown < 3 %}
+            {% render 'kc-product-card', product: related_product %}
+            {% assign related_shown = related_shown | plus: 1 %}
           {% endif %}
         {% endfor %}
       </div>
@@ -468,22 +460,6 @@
     .kc-product__reviews,
     .kc-product__related {
       padding: 40px 56px 48px;
-    }
-    .kc-product__related-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      overflow: visible;
-    }
-    .kc-product__related-card {
-      flex: 1 1 0;
-      min-width: 220px;
-      max-width: 300px;
-      width: auto;
-      padding: 12px;
-    }
-    .kc-product__related-image {
-      aspect-ratio: 4 / 3;
     }
   }
 </style>
@@ -1148,44 +1124,6 @@
     color: var(--color-mid);
     line-height: 1.45;
   }
-  .kc-product__related-row {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  .kc-product__related-row::-webkit-scrollbar {
-    display: none;
-  }
-  .kc-product__related-card {
-    flex: 0 0 auto;
-    width: min(42vw, 170px);
-    scroll-snap-align: start;
-    border: 1px solid var(--color-line);
-    padding: 8px;
-    background: #fff;
-  }
-  .kc-product__related-media {
-    display: block;
-  }
-  .kc-product__related-image {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-  .kc-product__related-title {
-    display: block;
-    margin-top: 8px;
-    line-height: 1.25;
-  }
-  .kc-product__related-price {
-    margin-top: 4px;
-    font-family: var(--font-mono--family);
-    font-size: 12px;
-    color: var(--color-gold);
-  }
   /* ─── Mobile (≤749px only; desktop untouched): stack gallery over details
      instead of squeezing the 180px + 1fr split into a phone viewport. ─── */
   @media (max-width: 749px) {
@@ -1275,9 +1213,6 @@
     .kc-product__reviews,
     .kc-product__related {
       padding: 20px 40px 24px;
-    }
-    .kc-product__related-card {
-      width: 220px;
     }
   }
 

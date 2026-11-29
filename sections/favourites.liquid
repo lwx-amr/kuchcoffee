@@ -18,7 +18,7 @@
     <a href="{{ routes.all_products_collection_url }}" class="kc-favourites__continue">{{ 'favourites_page.continue' | t }}</a>
   </div>
 
-  <div class="kc-collection__grid kc-favourites__grid" data-favourites-grid data-kc-from-label="{{ 'landing.ui.from_price' | t: price: '__PRICE__' | escape }}" hidden></div>
+  <div class="kc-favourites__grid kc-pcard-grid kc-pcard-grid--4" data-favourites-grid hidden></div>
 
   <div class="kc-favourites__empty" data-favourites-empty>
     <svg class="kc-favourites__empty-icon" width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -30,27 +30,29 @@
   </div>
 
   <template id="kc-fav-card-template">
-    <article class="kc-collection__card kc-favourites__card">
-      <div class="kc-collection__tagrow"></div>
-
-      <a class="kc-collection__media" data-fav-link href="#" aria-label="{{ 'favourites_page.view_product' | t }}">
-        <div class="kc-ph kc-collection__image" data-fav-media></div>
+    {%- comment -%} Mirrors snippets/kc-product-card.liquid so every list uses one card design. {%- endcomment -%}
+    <article class="kc-pcard">
+      <a class="kc-pcard__media" data-fav-link href="#" aria-label="{{ 'favourites_page.view_product' | t }}">
+        <div class="kc-ph kc-pcard__image" data-fav-media></div>
       </a>
 
       <button class="kc-fav kc-fav--card" type="button" data-kc-fav="" aria-pressed="true" aria-label="{{ 'favourites_page.remove' | t }}">
-        <svg class="kc-fav__icon kc-fav__icon--outline" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <svg class="kc-fav__icon kc-fav__icon--outline" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M8 13.5C8 13.5 1.5 9.5 1.5 5.5a3.2 3.2 0 016.5 0 3.2 3.2 0 016.5 0C14.5 9.5 8 13.5 8 13.5z"/>
         </svg>
-        <svg class="kc-fav__icon kc-fav__icon--filled" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <svg class="kc-fav__icon kc-fav__icon--filled" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M8 13.5C8 13.5 1.5 9.5 1.5 5.5a3.2 3.2 0 016.5 0 3.2 3.2 0 016.5 0C14.5 9.5 8 13.5 8 13.5z"/>
         </svg>
       </button>
 
-      <a class="kc-collection__title" data-fav-link data-fav-name href="#"></a>
+      <a class="kc-pcard__name" data-fav-link data-fav-name href="#"></a>
 
-      <div class="kc-collection__foot">
-        <span class="kc-collection__price" data-fav-price></span>
-        <a class="kc-btn kc-btn--gold kc-collection__cta" data-fav-link href="#">{{ 'landing.ui.add_short' | t }}</a>
+      <div class="kc-pcard__foot">
+        <span class="kc-pcard__price">
+          <span class="kc-pcard__price-prefix" data-fav-price-prefix hidden>{{ 'landing.ui.starting_from' | t }}</span>
+          <span class="kc-pcard__price-value" data-fav-price></span>
+        </span>
+        <a class="kc-pcard__add" data-fav-link href="#">{{ 'landing.ui.buy_short' | t }}</a>
       </div>
     </article>
   </template>
@@ -88,9 +90,8 @@
 
   .kc-favourites__grid[hidden] { display: none; }
 
-  .kc-favourites__card {
-    position: relative;
-  }
+  .kc-favourites__grid { margin: 12px; }
+  @media (min-width: 750px) { .kc-favourites__grid { margin: 20px 40px; } }
   .kc-favourites__empty {
     padding: 48px 20px 56px;
     display: flex;
