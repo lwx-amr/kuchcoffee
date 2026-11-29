@@ -4,7 +4,7 @@
   assign support_menu = section.settings.support_menu
   assign instagram = section.settings.instagram_url
   assign tiktok = section.settings.tiktok_url
-  assign policies_root = routes.root_url | remove_last: '/' | append: '/policies'
+  assign policies_root = routes.root_url | append: '/policies' | replace: '//', '/'
 %}
 
 <footer class="kc-footer">

@@ -3,9 +3,8 @@
   assign cart_count = cart.item_count
   assign color_scheme = section.settings.color_scheme | default: 'light'
   assign about_url = section.settings.about_url
-  assign root = routes.root_url | remove_last: '/'
-  assign about_fallback_url = root | append: '/pages/about'
-  assign favourites_fallback_url = root | append: '/pages/favourites'
+  assign about_fallback_url = routes.root_url | append: '/pages/about' | replace: '//', '/'
+  assign favourites_fallback_url = routes.root_url | append: '/pages/favourites' | replace: '//', '/'
   assign favourites_url = pages['favourites'].url | default: favourites_fallback_url
 
   if about_url == blank

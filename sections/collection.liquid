@@ -1,6 +1,6 @@
 {% liquid
   assign description_text = collection.description | strip_html
-  assign categories_url = routes.root_url | remove_last: '/' | append: '/pages/categories'
+  assign categories_url = routes.root_url | append: '/pages/categories' | replace: '//', '/'
   if pages['categories'] != blank
     assign categories_url = pages['categories'].url
   endif

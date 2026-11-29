@@ -61,7 +61,7 @@
     assign kc_has_taste = true
   endif
 
-  assign review_url = routes.root_url | remove_last: '/' | append: '/pages/contact'
+  assign review_url = routes.root_url | append: '/pages/contact' | replace: '//', '/'
   if pages['contact'] != blank
     assign review_url = pages['contact'].url
   endif
