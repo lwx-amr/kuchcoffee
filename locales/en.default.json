@@ -222,6 +222,17 @@
     "reviews_title": "Reviews",
     "write_review": "Write one →",
     "related_title": "You may also like",
+    "how_to_brew": "How to brew",
+    "tasting_and_brewing": "Tasting notes & brewing",
+    "shipping_payment": "Shipping & payment",
+    "shipping_payment_text": "Delivered within 24 hours. Shipping is 118 EGP, free on orders over 1,200 EGP. Pay cash on delivery or by card.",
+    "no_reviews": "No reviews yet. Tried {{ title }}? Tell others how it tasted.",
+    "write_review_button": "Write a review",
+    "trust": {
+      "cod": "Cash on Delivery",
+      "free_shipping": "Free shipping over 1,200 EGP",
+      "secure": "Secure payment"
+    },
     "ui": {
       "product_image": "Product image",
       "origin_image": "Origin image"

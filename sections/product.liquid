@@ -4,7 +4,11 @@
     assign current_variant = product.selected_or_first_available_variant
   endif
   assign breadcrumb_group = collection
+  # You may also like: the chosen collection, or every product.
   assign related_collection = section.settings.related_collection
+  if related_collection == blank
+    assign related_collection = collections.all
+  endif
   assign primary_media = product.featured_media
   if current_variant != blank and current_variant.featured_media != blank
     assign primary_media = current_variant.featured_media
@@ -29,9 +33,6 @@
     assign breadcrumb_group = product.collections.first
   endif
 
-  if related_collection == blank
-    assign related_collection = breadcrumb_group
-  endif
 
 
   if grind_guide_raw != blank
@@ -41,7 +42,23 @@
   endif
 
   if story_text == blank
-    assign story_text = product.description | strip_html | truncatewords: 90
+    assign story_text = product.description | strip_html
+  endif
+
+  # Per-coffee content from product metafields; each block hides when empty.
+  assign kc_hook = product.metafields.custom.hook.value
+  assign kc_notes = product.metafields.custom.tasting_notes.value
+  assign kc_brew = product.metafields.custom.brew_steps.value
+  assign kc_profile_raw = product.metafields.custom.taste_profile.value | default: ''
+  assign kc_profile = kc_profile_raw | split: '|'
+  assign kc_has_taste = false
+  if kc_notes != blank or kc_brew != blank or kc_profile_raw != blank
+    assign kc_has_taste = true
+  endif
+
+  assign review_url = routes.root_url | remove_last: '/' | append: '/pages/contact'
+  if pages['contact'] != blank
+    assign review_url = pages['contact'].url
   endif
 
   assign media_count = product.media.size
@@ -88,7 +105,7 @@
       <div class="kc-product__media-main">
         {% if primary_media != blank %}
           <div data-product-main-image-wrap>
-            {{ primary_media | image_url: width: 1600 | image_tag: class: 'kc-product__media-image', loading: 'eager', sizes: '(max-width: 749px) 76vw, (max-width: 989px) 36vw, 460px', widths: '400,560,760,960,1200,1600', alt: primary_media.alt | default: product.title }}
+            {{ primary_media | image_url: width: 1600 | image_tag: class: 'kc-product__media-image', loading: 'eager', sizes: '(max-width: 749px) 100vw, (max-width: 989px) 50vw, 900px', widths: '400,560,760,960,1200,1600', alt: primary_media.alt | default: product.title }}
           </div>
         {% else %}
           <div class="kc-ph kc-product__media-image">{{ 'product_page.ui.product_image' | t }}</div>
@@ -115,15 +132,31 @@
     </div>
 
     <div class="kc-product__details">
-      {% if product.type != blank or product.vendor != blank %}
-        <p class="kc-tag">
-          {% if product.type != blank %}{{ product.type }}{% endif %}
-          {% if product.type != blank and product.vendor != blank %} · {% endif %}
-          {% if product.vendor != blank %}{{ product.vendor }}{% endif %}
-        </p>
-      {% endif %}
+      {% if product.type != blank %}<p class="kc-tag">{{ product.type }}</p>{% endif %}
 
       <h1 class="kc-product__title">{{ product.title }}</h1>
+
+      <div class="kc-product__price-wrap">
+        {% if current_variant != blank and current_variant.compare_at_price > current_variant.price %}
+          <span class="kc-product__price-compare" data-compare-price>{{ current_variant.compare_at_price | money_without_trailing_zeros }}</span>
+        {% else %}
+          <span class="kc-product__price-compare" data-compare-price hidden></span>
+        {% endif %}
+        <span class="kc-product__price" data-price>
+          {% if current_variant != blank %}
+            {{ current_variant.price | money_without_trailing_zeros }}
+          {% else %}
+            {% if product.price_varies %}
+              {{ 'landing.ui.from_price' | t: price: product.price_min | money_without_trailing_zeros }}
+            {% else %}
+              {{ product.price | money_without_trailing_zeros }}
+            {% endif %}
+          {% endif %}
+        </span>
+        <span class="kc-product__price-per" data-price-per></span>
+      </div>
+
+      {% if kc_hook != blank %}<p class="kc-product__hook">{{ kc_hook }}</p>{% endif %}
 
       {% if review_count > 0 %}
       <div class="kc-product__rating">
@@ -160,13 +193,25 @@
                     id="option-{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
                     name="option-{{ option.position }}"
                     value="{{ value | escape }}"
-                    {% if product_requires_selection == false and option.selected_value == value %}
+                    {% if option_is_size and forloop.first %}
+                      checked
+                    {% elsif product_requires_selection == false and option.selected_value == value %}
                       checked
                     {% endif %}
                     data-option-position="{{ option.position }}"
                     {% unless product.available %}disabled{% endunless %}
                   >
-                  <label class="kc-pill" for="option-{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">{{ value }}</label>
+                  {% assign kc_size_price = blank %}
+                  {% if option_is_size %}
+                    {% assign kc_idx = option.position | minus: 1 %}
+                    {% for v in product.variants %}
+                      {% if v.options[kc_idx] == value %}{% assign kc_size_price = v.price %}{% break %}{% endif %}
+                    {% endfor %}
+                  {% endif %}
+                  <label class="kc-pill" for="option-{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+                    {{ value }}
+                    {% if kc_size_price != blank %}<small class="kc-pill__price">{{ kc_size_price | money_without_trailing_zeros }}</small>{% endif %}
+                  </label>
                 {% endfor %}
               </div>
               <p class="kc-product__option-hint" data-option-hint role="status"{% unless kc_option_needed %} hidden{% endunless %}>{{ 'product_page.choose_option' | t: option: option_label }}</p>
@@ -226,38 +271,6 @@
           </label>
         </div>
 
-        <div class="kc-product__grind-guide">
-          {% for line in grind_guide %}
-            {% assign guide_line = line | strip %}
-            {% if guide_line != blank %}
-              <div>{{ guide_line }}</div>
-            {% endif %}
-          {% endfor %}
-          <div class="kc-product__perk">
-            {% # Delivery truck %}
-            <svg class="kc-product__perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 6.5h11v9.5H2z"/>
-              <path d="M13 9.5h4.2l3.3 3.6v2.9H13"/>
-              <circle cx="6" cy="17.5" r="1.8"/>
-              <circle cx="17" cy="17.5" r="1.8"/>
-            </svg>
-            <span>{{ 'product_page.perks.delivery' | t }}</span>
-          </div>
-          {% unless product.type == 'Equipment' or product.type == 'Package' %}
-            <div class="kc-product__perk">
-              {% # Manual coffee grinder %}
-              <svg class="kc-product__perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 7V3.5h5"/>
-                <circle cx="17.8" cy="3.5" r="1"/>
-                <path d="M7 7h10l-1 3H8z"/>
-                <path d="M7.5 10h9v10.5h-9z"/>
-                <path d="M10.5 14.5h3"/>
-              </svg>
-              <span>{{ 'product_page.perks.fresh_ground' | t }}</span>
-            </div>
-          {% endunless %}
-        </div>
-
         <p class="kc-product__soldout" role="status" data-soldout-notice
            data-label-product="{{ 'product_page.sold_out_product' | t | escape }}"
            data-label-variant="{{ 'product_page.sold_out_variant' | t | escape }}"
@@ -266,27 +279,19 @@
           <span data-soldout-text>{{ 'product_page.sold_out_product' | t }}</span>
         </p>
 
-        <div class="kc-product__price-wrap">
-          {% if current_variant != blank and current_variant.compare_at_price > current_variant.price %}
-            <span class="kc-product__price-compare" data-compare-price>{{ current_variant.compare_at_price | money_without_trailing_zeros }}</span>
-          {% else %}
-            <span class="kc-product__price-compare" data-compare-price hidden></span>
-          {% endif %}
-          <span class="kc-product__price" data-price>
-            {% if current_variant != blank %}
-              {{ current_variant.price | money_without_trailing_zeros }}
-            {% else %}
-              {% if product.price_varies %}
-                {{ 'landing.ui.from_price' | t: price: product.price_min | money_without_trailing_zeros }}
-              {% else %}
-                {{ product.price | money_without_trailing_zeros }}
-              {% endif %}
-            {% endif %}
-          </span>
-        </div>
-
+        <button
+          type="button"
+          class="kc-btn kc-product__buy-now"
+          {% if product_requires_selection or current_variant.available == false %}disabled{% endif %}
+          data-buy-now
+          data-locale="{{ request.locale.iso_code }}"
+          data-label-buy="{{ 'product_page.buy_now' | t }}"
+          data-label-going="{{ 'product_page.going_to_checkout' | t }}"
+        >
+          {{ 'product_page.buy_now' | t }}
+        </button>
         <div class="kc-product__actions">
-          <button type="submit" class="kc-btn kc-btn--gold kc-product__add" {% if product_requires_selection or current_variant.available == false %}disabled{% endif %} data-add-to-cart data-label-add="{{ 'product_page.add_to_cart' | t }}" data-label-sold-out="{{ 'product_page.sold_out' | t }}" data-label-adding="{{ 'product_page.adding' | t }}">
+          <button type="submit" class="kc-btn kc-product__add" {% if product_requires_selection or current_variant.available == false %}disabled{% endif %} data-add-to-cart data-label-add="{{ 'product_page.add_to_cart' | t }}" data-label-sold-out="{{ 'product_page.sold_out' | t }}" data-label-adding="{{ 'product_page.adding' | t }}">
             {% if current_variant.available %}
               {{ 'product_page.add_to_cart' | t }}
             {% else %}
@@ -310,20 +315,55 @@
             </svg>
           </button>
         </div>
-        <button
-          type="button"
-          class="kc-btn kc-product__buy-now"
-          {% if product_requires_selection or current_variant.available == false %}disabled{% endif %}
-          data-buy-now
-          data-locale="{{ request.locale.iso_code }}"
-          data-label-buy="{{ 'product_page.buy_now' | t }}"
-          data-label-going="{{ 'product_page.going_to_checkout' | t }}"
-        >
-          {{ 'product_page.buy_now' | t }}
-        </button>
         <div class="kc-product__feedback" aria-live="polite">
           <a href="{{ routes.cart_url }}" class="kc-product__cart-link" hidden data-product-cart-link>{{ 'product_page.check_cart' | t }}</a>
         </div>
+
+        <div class="kc-product__trust">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>
+            <span>{{ 'product_page.trust.cod' | t }}</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5h11v9.5H2z"/><path d="M13 9.5h4.2l3.3 3.6v2.9H13"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+            <span>{{ 'product_page.trust.free_shipping' | t }}</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><path d="M12 14.5v2.5"/></svg>
+            <span>{{ 'product_page.trust.secure' | t }}</span>
+          </div>
+        </div>
+
+        <div class="kc-product__grind-guide">
+          {% for line in grind_guide %}
+            {% assign guide_line = line | strip %}
+            {% if guide_line != blank %}
+              <div>{{ guide_line }}</div>
+            {% endif %}
+          {% endfor %}
+          <div class="kc-product__perk">
+            {% # Clock: 24-hour delivery %}
+            <svg class="kc-product__perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"/>
+              <path d="M12 7.5V12l3 2"/>
+            </svg>
+            <span>{{ 'product_page.perks.delivery' | t }}</span>
+          </div>
+          {% unless product.type == 'Equipment' or product.type == 'Package' %}
+            <div class="kc-product__perk">
+              {% # Manual coffee grinder %}
+              <svg class="kc-product__perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 7V3.5h5"/>
+                <circle cx="17.8" cy="3.5" r="1"/>
+                <path d="M7 7h10l-1 3H8z"/>
+                <path d="M7.5 10h9v10.5h-9z"/>
+                <path d="M10.5 14.5h3"/>
+              </svg>
+              <span>{{ 'product_page.perks.fresh_ground' | t }}</span>
+            </div>
+          {% endunless %}
+        </div>
+
       {% endform %}
       <style>
         /* Roast prompt: a small pill under any option the customer still has to pick. */
@@ -373,18 +413,68 @@
     {{ product.variants | json }}
   </script>
 
-  <div class="kc-product__story">
-    <div class="kc-product__story-copy">
+  {%- comment -%} Desktop/tablet: open blocks {%- endcomment -%}
+  <div class="kc-product__more">
+    <div class="kc-product__about">
       <h2>{{ 'product_page.about_title' | t }}</h2>
-      <div class="kc-product__story-text">{{ story_text }}</div>
+      <div class="kc-product__about-text">{{ story_text }}</div>
     </div>
+
+    {% if kc_has_taste %}
+    <div class="kc-product__taste">
+      {% if kc_notes != blank or kc_profile_raw != blank %}
+      <div class="kc-product__card">
+        <h3>{{ 'product_page.tasting_notes' | t }}</h3>
+        {% if kc_notes != blank %}
+          <div class="kc-product__notes">{% for note in kc_notes %}<span>{{ note }}</span>{% endfor %}</div>
+        {% endif %}
+        {% if kc_profile_raw != blank %}
+          <div class="kc-product__meter">
+            {% for row in kc_profile %}
+              {% assign parts = row | split: ':' %}
+              {% assign meter_value = parts[1] | strip | plus: 0 | at_least: 0 | at_most: 100 %}
+              <span>{{ parts[0] | strip }}</span><i><b style="width: {{ meter_value }}%"></b></i>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% if kc_brew != blank %}
+      <div class="kc-product__card">
+        <h3>{{ 'product_page.how_to_brew' | t }}</h3>
+        <ol class="kc-product__steps">{% for step in kc_brew %}<li>{{ step }}</li>{% endfor %}</ol>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
 
-  {% if review_count > 0 %}
+  {%- comment -%} Mobile: collapsible sections {%- endcomment -%}
+  <div class="kc-product__acc">
+    <details open>
+      <summary>{{ 'product_page.about_title' | t }}</summary>
+      <div class="kc-product__acc-body">{{ story_text }}</div>
+    </details>
+    {% if kc_has_taste %}
+    <details>
+      <summary>{{ 'product_page.tasting_and_brewing' | t }}</summary>
+      <div class="kc-product__acc-body">
+        {% if kc_notes != blank %}<p>{{ kc_notes | join: ' · ' }}</p>{% endif %}
+        {% if kc_brew != blank %}<ol class="kc-product__steps">{% for step in kc_brew %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+      </div>
+    </details>
+    {% endif %}
+    <details>
+      <summary>{{ 'product_page.shipping_payment' | t }}</summary>
+      <div class="kc-product__acc-body">{{ 'product_page.shipping_payment_text' | t }}</div>
+    </details>
+  </div>
+
   <div class="kc-product__reviews">
     <div class="kc-product__section-head">
       <h2>{{ 'product_page.reviews_title' | t }}</h2>
     </div>
+    {% if review_count > 0 %}
     <div class="kc-product__review-list">
       {% for review in product_reviews %}
         {% assign review_stars = review.stars | default: 5 | at_most: 5 | at_least: 1 %}
@@ -397,18 +487,23 @@
         </article>
       {% endfor %}
     </div>
+    {% else %}
+    <div class="kc-product__reviews-empty">
+      <span>{{ 'product_page.no_reviews' | t: title: product.title }}</span>
+      <a class="kc-product__ghost" href="{{ review_url }}">{{ 'product_page.write_review_button' | t }}</a>
+    </div>
+    {% endif %}
   </div>
-  {% endif %}
 
-  {% if related_collection != blank and related_collection.products_count > 0 %}
+  {% if related_collection.products_count > 1 %}
     <div class="kc-product__related">
       <div class="kc-product__section-head">
         <h2>{{ 'product_page.related_title' | t }}</h2>
       </div>
       <div class="kc-product__related-row kc-pcard-grid">
         {% assign related_shown = 0 %}
-        {% for related_product in related_collection.products limit: 5 %}
-          {% if related_product.id != product.id and related_shown < 3 %}
+        {% for related_product in related_collection.products %}
+          {% if related_product.id != product.id and related_product.available and related_product.type != 'Equipment' and related_shown < 4 %}
             {% render 'kc-product-card', product: related_product %}
             {% assign related_shown = related_shown | plus: 1 %}
           {% endif %}
@@ -417,8 +512,6 @@
     </div>
   {% endif %}
 <style>
-  /* Story is text-only: one column at every width. */
-  @media (min-width: 750px) { .kc-product__story { grid-template-columns: minmax(0, 1fr); } }
   /* Desktop layout: balanced gallery, readable story, related cards inside the page. */
   @media (min-width: 990px) {
     .kc-product__split {
@@ -442,26 +535,186 @@
       padding: 40px 56px;
       max-width: 720px;
     }
-    .kc-product__story {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 64px;
-      padding: 48px 56px;
-    }
-    .kc-product__story-text {
-      max-width: calc(72 * var(--kc-ch, 1ch));
-      font-size: 19px;
-      line-height: 1.6;
-      color: var(--color-ink-soft);
-    }
-    .kc-product__story-image {
-      aspect-ratio: 4 / 3;
-      max-height: 380px;
-    }
     .kc-product__reviews,
     .kc-product__related {
       padding: 40px 56px 48px;
     }
   }
+</style>
+
+  {% if product.available %}
+  <div class="kc-product__sticky" data-sticky-buy aria-hidden="true">
+    <div class="kc-product__sticky-info">
+      <b data-sticky-price></b>
+      <span>{{ product.title }}<span data-sticky-size></span></span>
+    </div>
+    <button type="button" class="kc-product__sticky-btn" tabindex="-1">{{ 'product_page.buy_now' | t }}</button>
+  </div>
+  {% endif %}
+<style>
+  /* ═══ Product page redesign (2026-11) ═══
+     Comes last so it wins over the older rules above and in {% stylesheet %}. */
+
+  /* Plain, readable font for everything except titles */
+  @font-face { font-family: 'KC Plain'; font-weight: 400 700; font-display: swap; src: url({{ 'cairo-latin.woff2' | asset_url }}) format('woff2'); }
+  @font-face { font-family: 'KC Plain'; font-weight: 400 700; font-display: swap; src: url({{ 'cairo-arabic.woff2' | asset_url }}) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+
+  .kc-product {
+    --kc-plain: 'KC Plain', 'Cairo', system-ui, sans-serif;
+    --kc-brown: var(--color-gold);
+    --kc-card: #fffdf9;
+    background: var(--color-cream);
+    font-family: var(--kc-plain);
+  }
+  .kc-product h1, .kc-product h2, .kc-product h3,
+  .kc-product .kc-pcard__name { font-family: var(--font-primary--family); font-weight: 400; }
+  .kc-product .kc-btn, .kc-product button, .kc-product .kc-pill, .kc-product .kc-tag,
+  .kc-product__price, .kc-product__price-compare, .kc-product__breadcrumb,
+  .kc-product__grind-guide, .kc-product__rating-text,
+  .kc-product .kc-pcard__price, .kc-product .kc-pcard__add { font-family: var(--kc-plain); }
+
+  /* One cream background, no beige/white split */
+  .kc-product__breadcrumb { border-bottom: 0; font-size: 13px; letter-spacing: 0; color: var(--color-ink-soft); }
+  .kc-product__media-column { background: none; border: 0; }
+  .kc-product__media-main { border: 0; background: none; }
+  .kc-product__media-image { border-radius: 6px; }
+  .kc-product__thumbs { background: transparent; gap: 10px; }
+  .kc-product__thumb { background: transparent; border-radius: 4px; overflow: hidden; }
+  .kc-product__reviews, .kc-product__related { background: transparent; }
+
+  /* Title, price, hook */
+  .kc-product__details .kc-tag { font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+  .kc-product__title { font-size: 46px; line-height: 1.05; }
+  .kc-product__price-wrap { display: flex; flex-wrap: wrap; margin-top: 10px; align-items: baseline; gap: 10px; }
+  .kc-product__price { font-size: 26px; font-weight: 700; }
+  .kc-product__price-per { font-size: 14px; color: var(--color-mid); }
+  .kc-product__hook { margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: var(--color-ink-soft); }
+
+  /* Options: big, readable buttons */
+  .kc-product__option-group { margin-top: 22px; }
+  .kc-product__option-group > legend.kc-tag { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--color-ink); margin-bottom: 8px; }
+  .kc-product__option-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kc-product__option-group[data-extra-group] .kc-product__option-row { grid-template-columns: repeat(2, 1fr); }
+  .kc-product__option-row .kc-pill {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 48px; padding: 6px 8px; border: 1.5px solid var(--color-line); border-radius: 6px;
+    background: var(--kc-card); font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center;
+  }
+  .kc-pill__price { font-size: 13px; font-weight: 500; color: var(--color-mid); margin-top: 2px; }
+  .kc-product__option-input:checked + .kc-pill { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-cream); }
+  .kc-product__option-input:checked + .kc-pill .kc-pill__price { color: var(--color-cream-soft); }
+  .kc-product__option-group.is-needed .kc-pill { border-color: color-mix(in srgb, var(--kc-brown) 60%, transparent); }
+  .kc-product__option-group.is-needed { border: 0; outline: 0; background: none; padding: 0; box-shadow: none; }
+  .kc-product__input-group { margin-top: 22px; }
+  .kc-product__input-group > .kc-tag { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--color-ink); }
+  .kc-product__qty { border: 1.5px solid var(--color-line); border-radius: 6px; background: var(--kc-card); }
+
+  /* Buttons: Buy it now first, outlined Add to cart under it */
+  .kc-product__buy-now {
+    width: 100%; min-height: 54px; margin-top: 22px; border: 0; border-radius: 6px;
+    background: var(--kc-brown); color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .01em;
+  }
+  .kc-product__buy-now:hover:not([disabled]) { background: var(--color-ink); color: var(--color-cream); }
+  .kc-product__actions { margin-top: 10px; gap: 8px; }
+  .kc-product__add {
+    min-height: 50px; border: 1.5px solid var(--color-ink); border-radius: 6px;
+    background: transparent; color: var(--color-ink); font-size: 16px; font-weight: 700;
+  }
+  .kc-product__add:hover:not([disabled]) { background: var(--color-ink); color: var(--color-cream); }
+  .kc-product__fav { width: 50px; height: auto; border-width: 1.5px; border-radius: 6px; }
+  .kc-product__feedback { min-height: 0; margin-top: 6px; }
+
+  /* Trust row + perks */
+  .kc-product__trust {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; padding: 12px 6px;
+    border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line);
+  }
+  .kc-product__trust div { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--color-ink-soft); }
+  .kc-product__trust svg { width: 22px; height: 22px; color: var(--kc-brown); }
+  .kc-product__grind-guide { margin-top: 14px; padding-top: 0; border-top: 0; gap: 8px; font-size: 14.5px; color: var(--color-ink-soft); }
+
+  /* Below the fold */
+  .kc-product__more { padding: 0 40px; }
+  .kc-product__about { border-top: 1px solid var(--color-line); padding: 56px 0 48px; max-width: 760px; margin: 0 auto; text-align: center; }
+  .kc-product__about h2 { font-size: 34px; margin-bottom: 16px; }
+  .kc-product__about-text { font-size: 19px; line-height: 1.75; color: var(--color-ink-soft); }
+  .kc-product__taste { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; border-top: 1px solid var(--color-line); padding: 48px 0; }
+  .kc-product__card { background: var(--kc-card); border: 1px solid var(--color-line-soft); border-radius: 8px; padding: 28px 32px; }
+  .kc-product__card h3 { font-size: 26px; margin-bottom: 14px; }
+  .kc-product__notes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .kc-product__notes span { padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--kc-brown) 14%, transparent); font-size: 14px; font-weight: 600; }
+  .kc-product__meter { display: grid; grid-template-columns: 90px 1fr; gap: 8px 14px; align-items: center; font-size: 14px; color: var(--color-ink-soft); }
+  .kc-product__meter i { display: block; position: relative; height: 6px; border-radius: 6px; background: var(--color-line-soft); overflow: hidden; }
+  .kc-product__meter b { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 6px; background: var(--kc-brown); }
+  .kc-product__steps { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; line-height: 1.55; color: var(--color-ink-soft); }
+  .kc-product__reviews-empty { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 28px; border: 1px solid var(--color-line-soft); border-radius: 8px; background: var(--kc-card); font-size: 16px; color: var(--color-ink-soft); }
+  .kc-product__ghost { padding: 10px 18px; border: 1.5px solid var(--color-ink); border-radius: 6px; font-size: 14px; font-weight: 700; color: var(--color-ink); white-space: nowrap; }
+  .kc-product__ghost:hover { background: var(--color-ink); color: var(--color-cream); }
+  .kc-product__section-head h2 { font-size: 34px; }
+  .kc-product__related .kc-product__section-head { margin-bottom: 16px; }
+  .kc-product__acc, .kc-product__sticky { display: none; }
+
+  /* ── Tablet+ (750px+): wider gutters around reviews and related ── */
+  @media (min-width: 750px) {
+    .kc-product__reviews, .kc-product__related { margin: 0 40px; padding: 48px 0; }
+    .kc-product__related-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  /* ── Desktop (990px+): big sticky photo, narrower info column ── */
+  @media (min-width: 990px) {
+    .kc-product__breadcrumb { padding: 12px 40px; }
+    .kc-product__split { grid-template-columns: minmax(0, 1fr) 460px; gap: 56px; padding: 8px 40px 56px; align-items: start; }
+    .kc-product__media-sticky { position: sticky; top: 72px; }
+    .kc-product__media-main { padding: 0; }
+    .kc-product__media-image { border: 0; }
+    .kc-product__thumbs { padding: 12px 0 0; grid-template-columns: repeat(auto-fill, 76px); }
+    .kc-product__details { padding: 8px 0 0; max-width: none; }
+  }
+
+  /* ── Mobile (749px and below) ── */
+  @media (max-width: 749px) {
+    .kc-product__breadcrumb { padding: 8px 16px; font-size: 12px; }
+    .kc-product__media-column { border: 0; }
+    .kc-product__media-main { padding: 0 16px; }
+    /* Short photo so the title and price stay on the first screen */
+    .kc-product__media-image { width: 100%; height: 250px; aspect-ratio: auto; object-fit: contain; margin: 0; background: color-mix(in srgb, var(--color-ink) 4%, var(--color-cream)); }
+    .kc-product__thumbs { display: none; }
+    .kc-product__details { padding: 14px 16px 24px; }
+    .kc-product__title { font-size: 36px; }
+    .kc-product__price { font-size: 22px; }
+    .kc-product__hook { font-size: 15.5px; margin-top: 6px; }
+    .kc-product__option-group, .kc-product__input-group { margin-top: 18px; }
+    .kc-product__trust div { font-size: 11.5px; }
+
+    .kc-product__more { display: none; }
+    .kc-product__acc { display: block; margin: 0 16px; border-top: 1px solid var(--color-line); }
+    .kc-product__acc details { border-bottom: 1px solid var(--color-line); }
+    .kc-product__acc summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .kc-product__acc summary::-webkit-details-marker { display: none; }
+    .kc-product__acc summary::after { content: '+'; font-size: 22px; font-weight: 400; color: var(--color-mid); }
+    .kc-product__acc details[open] summary::after { content: '−'; }
+    .kc-product__acc-body { padding-bottom: 18px; font-size: 15.5px; line-height: 1.65; color: var(--color-ink-soft); }
+    .kc-product__acc-body p { margin: 0 0 10px; }
+
+    .kc-product__reviews, .kc-product__related { margin: 0 16px; padding: 32px 0; border-top: 1px solid var(--color-line); }
+    .kc-product__section-head h2 { font-size: 28px; }
+    .kc-product__reviews-empty { flex-direction: column; align-items: flex-start; padding: 18px; font-size: 15px; }
+
+    /* Sticky Buy it now bar */
+    .kc-product:has(.kc-product__sticky) { padding-bottom: 80px; }
+    .kc-product__sticky {
+      display: flex; position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+      align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: var(--color-cream); border-top: 1px solid var(--color-line); box-shadow: 0 -6px 18px rgba(0, 0, 0, .08);
+      transform: translateY(110%); transition: transform 200ms ease;
+    }
+    .kc-product__sticky.is-visible { transform: none; }
+    .kc-product__sticky-info { line-height: 1.15; min-width: 0; }
+    .kc-product__sticky-info b { display: block; font-size: 17px; }
+    .kc-product__sticky-info > span { display: block; font-size: 12px; color: var(--color-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kc-product__sticky-btn { flex: 1; min-height: 48px; border: 0; border-radius: 6px; background: var(--kc-brown); color: #fff; font-size: 16px; font-weight: 700; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kc-product__sticky { transition: none; } }
 </style>
 </section>
 
@@ -777,6 +1030,55 @@
       }
 
       updateForVariant();
+    });
+  })();
+
+  (() => {
+    document.querySelectorAll('[data-product-root]').forEach((root) => {
+      // Size next to the price, e.g. "/ 250 g".
+      const per = root.querySelector('[data-price-per]');
+      const stickySize = root.querySelector('[data-sticky-size]');
+      const syncSize = () => {
+        const checked = Array.from(root.querySelectorAll('.kc-product__option-input:checked'))
+          .find((input) => /\d\s*(g|kg|gm|جم|جرام|كجم|كيلو)/i.test(input.value));
+        if (per) per.textContent = checked ? '/ ' + checked.value : '';
+        if (stickySize) stickySize.textContent = checked ? ' · ' + checked.value : '';
+      };
+      root.addEventListener('change', syncSize);
+      syncSize();
+
+      // Mobile sticky Buy it now bar.
+      const bar = root.querySelector('[data-sticky-buy]');
+      const mainBuy = root.querySelector('[data-buy-now]');
+      const price = root.querySelector('[data-price]');
+      if (!bar || !mainBuy || !('IntersectionObserver' in window)) return;
+
+      const barPrice = bar.querySelector('[data-sticky-price]');
+      const barButton = bar.querySelector('button');
+      const syncPrice = () => { if (price && barPrice) barPrice.textContent = price.textContent.trim(); };
+      if (price) new MutationObserver(syncPrice).observe(price, { childList: true, characterData: true, subtree: true });
+      syncPrice();
+
+      // Show the bar only after the main Buy it now button has scrolled up out of view.
+      new IntersectionObserver(([entry]) => {
+        const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        bar.classList.toggle('is-visible', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        barButton.tabIndex = show ? 0 : -1;
+      }).observe(mainBuy);
+
+      barButton.addEventListener('click', () => {
+        if (!mainBuy.disabled) { mainBuy.click(); return; }
+        // Roast or Type still missing: take the customer back to it.
+        const missing = Array.from(root.querySelectorAll('.kc-product__option-group')).find((group) => !group.querySelector('input:checked'));
+        if (!missing) return;
+        missing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        missing.classList.remove('is-attention');
+        void missing.offsetWidth;
+        missing.classList.add('is-attention');
+        const hint = missing.querySelector('[data-option-hint]');
+        if (hint) hint.hidden = false;
+      });
     });
   })();
 {% endjavascript %}
