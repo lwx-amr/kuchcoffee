@@ -121,15 +121,23 @@
       {% form 'product', product, class: 'kc-product__form', data_product_form: '', novalidate: 'novalidate' %}
         <input type="hidden" name="id" value="{% if current_variant != blank %}{{ current_variant.id }}{% endif %}" data-variant-id>
 
+        {% for kc_pass in (1..2) %}
         {% for option in product.options_with_values %}
           {% assign default_option_name = option.name | downcase %}
           {% assign default_option_value = option.values.first | downcase %}
           {% unless default_option_name == 'title' and option.values.size == 1 and default_option_value == 'default title' %}
             {% assign option_is_size = false %}
-            {% if default_option_name contains 'size' or default_option_name contains 'weight' %}
+            {% if default_option_name contains 'size' or default_option_name contains 'weight' or default_option_name contains 'الحجم' or default_option_name contains 'وزن' %}
               {% assign option_is_size = true %}
             {% endif %}
-            <fieldset class="kc-product__option-group">
+            {% assign kc_show_option = false %}
+            {% if kc_pass == 1 and option_is_size %}{% assign kc_show_option = true %}{% endif %}
+            {% if kc_pass == 2 and option_is_size == false %}{% assign kc_show_option = true %}{% endif %}
+            {% assign option_label = option.name | downcase %}
+            {% if kc_show_option %}
+            {% assign kc_option_needed = false %}
+            {% if product_requires_selection and option_is_size == false %}{% assign kc_option_needed = true %}{% endif %}
+            <fieldset class="kc-product__option-group{% if kc_option_needed %} is-needed{% endif %}" data-option-group>
               <legend class="kc-tag">{{ option.name }}</legend>
               <div class="kc-product__option-row">
                 {% for value in option.values %}
@@ -149,8 +157,11 @@
                   <label class="kc-pill" for="option-{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">{{ value }}</label>
                 {% endfor %}
               </div>
+              <p class="kc-product__option-hint" data-option-hint role="status"{% unless kc_option_needed %} hidden{% endunless %}>{{ 'product_page.choose_option' | t: option: option_label }}</p>
             </fieldset>
+            {% endif %}
           {% endunless %}
+        {% endfor %}
         {% endfor %}
 
         <div class="kc-product__input-group">
@@ -213,7 +224,7 @@
         </div>
 
         <div class="kc-product__actions">
-          <button type="submit" class="kc-btn kc-btn--gold kc-product__add" {% if product_requires_selection or current_variant.available == false %}disabled{% endif %} data-add-to-cart data-label-add="{{ 'product_page.add_to_cart' | t }}" data-label-sold-out="{{ 'product_page.sold_out' | t }}" data-label-adding="{{ 'product_page.adding' | t }}">
+          <button type="submit" class="kc-btn kc-btn--gold kc-product__add" {% if product_requires_selection == false and current_variant.available == false %}disabled{% endif %} data-add-to-cart data-label-add="{{ 'product_page.add_to_cart' | t }}" data-label-sold-out="{{ 'product_page.sold_out' | t }}" data-label-adding="{{ 'product_page.adding' | t }}">
             {% if current_variant.available %}
               {{ 'product_page.add_to_cart' | t }}
             {% else %}
@@ -237,10 +248,77 @@
             </svg>
           </button>
         </div>
+        <button
+          type="button"
+          class="kc-btn kc-product__buy-now"
+          {% if product_requires_selection == false and current_variant.available == false %}disabled{% endif %}
+          data-buy-now
+          data-locale="{{ request.locale.iso_code }}"
+          data-label-buy="{{ 'product_page.buy_now' | t }}"
+          data-label-going="{{ 'product_page.going_to_checkout' | t }}"
+        >
+          {{ 'product_page.buy_now' | t }}
+        </button>
         <div class="kc-product__feedback" aria-live="polite">
           <a href="{{ routes.cart_url }}" class="kc-product__cart-link" hidden data-product-cart-link>{{ 'product_page.check_cart' | t }}</a>
         </div>
       {% endform %}
+      <style>
+        /* Roast prompt: highlight any option the customer still has to pick. */
+        .kc-product__option-group {
+          border-radius: var(--style-border-radius-inputs, 6px);
+          transition: background-color 200ms, box-shadow 200ms, padding 200ms;
+        }
+        .kc-product__option-group.is-needed {
+          padding: 10px 12px 12px;
+          margin-inline: -12px;
+          background: color-mix(in srgb, var(--color-gold) 9%, #fff);
+          box-shadow: inset 0 0 0 1px var(--color-gold);
+        }
+        .kc-product__option-group > legend { float: inline-start; width: 100%; padding: 0; }
+        .kc-product__option-group > .kc-product__option-row { clear: both; }
+        .kc-product__option-hint {
+          display: flex;
+          width: fit-content;
+          clear: both;
+          align-items: center;
+          margin: 10px 0 0;
+          padding: 5px 11px;
+          border-radius: 999px;
+          background: var(--color-gold);
+          color: var(--color-cream);
+          font-size: 13px;
+          font-weight: 600;
+          line-height: 1.3;
+        }
+        .kc-product__option-hint[hidden] { display: none; }
+        .kc-product__option-group.is-attention { animation: kc-option-pulse 900ms ease-out 1; }
+        .kc-product__option-group.is-attention .kc-product__option-hint { animation: kc-hint-pop 420ms cubic-bezier(.2, .9, .3, 1.4) 1; }
+        @keyframes kc-option-pulse {
+          0% { box-shadow: inset 0 0 0 1px var(--color-gold), 0 0 0 0 color-mix(in srgb, var(--color-gold) 50%, transparent); }
+          100% { box-shadow: inset 0 0 0 1px var(--color-gold), 0 0 0 12px transparent; }
+        }
+        @keyframes kc-hint-pop {
+          0% { transform: translateY(6px) scale(.9); opacity: 0; }
+          100% { transform: none; opacity: 1; }
+        }
+        /* Buy it now: straight to checkout with just this item. */
+        .kc-product__buy-now {
+          width: 100%;
+          min-height: 42px;
+          margin-top: 8px;
+          background: var(--color-ink);
+          border-color: var(--color-ink);
+          color: var(--color-cream);
+        }
+        .kc-product__buy-now:hover { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-cream); }
+        .kc-product__buy-now[disabled] { opacity: 0.55; cursor: not-allowed; }
+        @media (prefers-reduced-motion: reduce) {
+          .kc-product__option-group,
+          .kc-product__option-group.is-attention,
+          .kc-product__option-group.is-attention .kc-product__option-hint { animation: none; transition: none; }
+        }
+      </style>
     </div>
   </div>
 
@@ -385,6 +463,63 @@
       const qtyInput = section.querySelector('[data-product-qty]');
       const priceFallback = priceNode ? priceNode.textContent : '';
       const requiredOptionCount = optionGroups.length;
+      const buyNowButton = section.querySelector('[data-buy-now]');
+
+      // Roast prompt: once a weight is picked, point the customer at whatever is still missing.
+      const getMissingGroups = () => Array.from(optionGroups).filter((group) => !group.querySelector('input:checked'));
+
+      const refreshHints = () => {
+        const anyChosen = Array.from(optionInputs).some((input) => input.checked);
+        optionGroups.forEach((group) => {
+          const missing = !group.querySelector('input:checked');
+          const show = missing && anyChosen;
+          const hint = group.querySelector('[data-option-hint]');
+          group.classList.toggle('is-needed', show);
+          if (hint) hint.hidden = !show;
+          if (!missing) group.classList.remove('is-attention');
+        });
+      };
+
+      const promptMissing = (scroll) => {
+        const missing = getMissingGroups();
+        missing.forEach((group) => {
+          const hint = group.querySelector('[data-option-hint]');
+          group.classList.add('is-needed');
+          if (hint) hint.hidden = false;
+          group.classList.remove('is-attention');
+          void group.offsetWidth;
+          group.classList.add('is-attention');
+        });
+        if (scroll && missing[0]) {
+          const rect = missing[0].getBoundingClientRect();
+          if (rect.top < 70 || rect.bottom > window.innerHeight) {
+            missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+        return missing.length > 0;
+      };
+
+      if (buyNowButton) {
+        buyNowButton.addEventListener('click', () => {
+          if (!variantIdInput || !variantIdInput.value) {
+            promptMissing(true);
+            return;
+          }
+          let qty = parseInt(qtyInput ? qtyInput.value : '1', 10);
+          if (isNaN(qty) || qty < 1) qty = 1;
+          const locale = buyNowButton.dataset.locale;
+          buyNowButton.disabled = true;
+          buyNowButton.textContent = buyNowButton.dataset.labelGoing;
+          // Cart permalink: checkout with only this item, in the shopper's language.
+          window.location.href = '/cart/' + variantIdInput.value + ':' + qty + (locale ? '?locale=' + encodeURIComponent(locale) : '');
+        });
+
+        // Coming back from checkout (browser back button) should show a usable button again.
+        window.addEventListener('pageshow', () => {
+          buyNowButton.textContent = buyNowButton.dataset.labelBuy;
+          updateForVariant();
+        });
+      }
       const formatMoney = (cents) => {
         if (window.Shopify && typeof window.Shopify.formatMoney === 'function') {
           return window.Shopify.formatMoney(cents);
@@ -441,11 +576,14 @@
           }
         }
 
+        refreshHints();
+
         if (selectedCount < requiredOptionCount) {
           if (variantIdInput) variantIdInput.value = '';
 
+          if (buyNowButton) buyNowButton.disabled = false;
           if (addButton) {
-            addButton.disabled = true;
+            addButton.disabled = false;
             addButton.textContent = addButton.dataset.labelAdd;
           }
 
@@ -462,10 +600,12 @@
             addButton.disabled = true;
             addButton.textContent = addButton.dataset.labelSoldOut;
           }
+          if (buyNowButton) buyNowButton.disabled = true;
           return;
         }
 
         if (variantIdInput) variantIdInput.value = variant.id;
+        if (buyNowButton) buyNowButton.disabled = !variant.available;
 
         if (addButton) {
           addButton.disabled = !variant.available;
@@ -505,14 +645,17 @@
       });
 
       optionInputs.forEach((input) => {
-        input.addEventListener('change', updateForVariant);
+        input.addEventListener('change', () => {
+          updateForVariant();
+          promptMissing(false);
+        });
       });
 
       if (productForm) {
         productForm.addEventListener('submit', (event) => {
           if (!variantIdInput || !variantIdInput.value) {
             event.preventDefault();
-            if (addButton) addButton.focus();
+            promptMissing(true);
             return;
           }
 
