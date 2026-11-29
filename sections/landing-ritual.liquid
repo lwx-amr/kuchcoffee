@@ -857,9 +857,13 @@
     }
     .kc-home__group-row::-webkit-scrollbar { display: none; }
     .kc-home__group-row .kc-pcard {
-      flex: 0 0 160px;
+      flex: 0 0 min(200px, 52vw);
+      padding: 10px;
       scroll-snap-align: start;
     }
+    .kc-home__group-row .kc-pcard__name { font-size: 16px; }
+    .kc-home__group-row .kc-pcard__price-value { font-size: 14px; }
+    .kc-home__group-row .kc-pcard__add { font-size: 14px; padding: 4px 14px; }
     .kc-pcard__foot {
       flex-wrap: wrap;
     }
