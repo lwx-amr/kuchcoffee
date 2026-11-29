@@ -147,7 +147,8 @@
             {{ current_variant.price | money_without_trailing_zeros }}
           {% else %}
             {% if product.price_varies %}
-              {{ 'landing.ui.from_price' | t: price: product.price_min | money_without_trailing_zeros }}
+              {% assign kc_min_price = product.price_min | money_without_trailing_zeros %}
+              {{ 'landing.ui.from_price' | t: price: kc_min_price }}
             {% else %}
               {{ product.price | money_without_trailing_zeros }}
             {% endif %}
@@ -553,7 +554,7 @@
   {% endif %}
 <style>
   /* ═══ Product page redesign (2026-11) ═══
-     Comes last so it wins over the older rules above and in {% stylesheet %}. */
+     Comes last so it wins over the older rules above and in the section stylesheet. */
 
   /* Plain, readable font for everything except titles */
   @font-face { font-family: 'KC Plain'; font-weight: 400 700; font-display: swap; src: url({{ 'cairo-latin.woff2' | asset_url }}) format('woff2'); }
