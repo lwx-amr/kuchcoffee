@@ -11,22 +11,7 @@
 %}
 
 {% if section.settings.enabled and message != blank %}
-  <div class="kc-announce" role="region" aria-label="{{ 'announcement.label' | t }}">
-    <p class="kc-announce__sr">{{ message }}</p>
-    <div class="kc-announce__track" aria-hidden="true">
-      {% for group in (1..2) %}
-        <div class="kc-announce__group">
-          {% for i in (1..repeat_count) %}
-            <span class="kc-announce__item">{{ message }}</span>
-            <span class="kc-announce__dot">✦</span>
-          {% endfor %}
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-{% endif %}
-
-{% stylesheet %}
+  <style>
   .kc-announce {
     --kc-announce-red: #c8102e;
     position: relative;
@@ -86,7 +71,22 @@
     .kc-announce__item,
     .kc-announce__dot { padding-block: 12px; }
   }
-{% endstylesheet %}
+  </style>
+  <div class="kc-announce" role="region" aria-label="{{ 'announcement.label' | t }}">
+    <p class="kc-announce__sr">{{ message }}</p>
+    <div class="kc-announce__track" aria-hidden="true">
+      {% for group in (1..2) %}
+        <div class="kc-announce__group">
+          {% for i in (1..repeat_count) %}
+            <span class="kc-announce__item">{{ message }}</span>
+            <span class="kc-announce__dot">✦</span>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
 
 {% schema %}
 {
