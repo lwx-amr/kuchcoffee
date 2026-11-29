@@ -76,8 +76,6 @@
       assign card_tag = product.metafields.custom.badge
     elsif product.compare_at_price > product.price
       assign card_tag = 'landing.ui.sale' | t
-    elsif product.available == false
-      assign card_tag = 'landing.ui.sold_out' | t
     else
       assign card_tag = ''
     endif
@@ -149,7 +147,7 @@
       {% endif %}
     </span>
     {% if has_product %}
-      <a href="{{ card_url }}" class="kc-pcard__add{% unless product.available %} kc-pcard__add--disabled{% endunless %}">{{ 'landing.ui.buy_short' | t }}</a>
+      <a href="{{ card_url }}" class="kc-pcard__add">{{ 'landing.ui.buy_short' | t }}</a>
     {% else %}
       <span class="kc-pcard__add kc-pcard__add--demo">{{ 'landing.ui.buy_short' | t }}</span>
     {% endif %}

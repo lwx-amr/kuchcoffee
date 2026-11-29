@@ -180,7 +180,6 @@
       "customer_screenshot": "صورة من عميل",
       "gallery_image": "صورة من المعرض",
       "sale": "خصم",
-      "sold_out": "خلصت",
       "from_price": "من {{ price }}",
       "starting_from": "يبدأ من"
     }
@@ -200,6 +199,8 @@
     "quantity": "الكمية",
     "sold_out": "خلصت",
     "about_title": "عن القهوة دي",
+    "sold_out_product": "المنتج ده خلص دلوقتي، ارجع لنا قريب.",
+    "sold_out_variant": "الوزن والتحميص دول خلصوا. جرّب اختيار تاني.",
     "spice": {
       "label": "النوع",
       "plain": "سادة",

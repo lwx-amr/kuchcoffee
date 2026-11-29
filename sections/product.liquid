@@ -236,6 +236,14 @@
           {% endunless %}
         </div>
 
+        <p class="kc-product__soldout" role="status" data-soldout-notice
+           data-label-product="{{ 'product_page.sold_out_product' | t | escape }}"
+           data-label-variant="{{ 'product_page.sold_out_variant' | t | escape }}"
+           {% if product.available %}hidden{% endif %}>
+          <span class="kc-product__soldout-badge">{{ 'product_page.sold_out' | t }}</span>
+          <span data-soldout-text>{{ 'product_page.sold_out_product' | t }}</span>
+        </p>
+
         <div class="kc-product__price-wrap">
           {% if current_variant != blank and current_variant.compare_at_price > current_variant.price %}
             <span class="kc-product__price-compare" data-compare-price>{{ current_variant.compare_at_price | money_without_trailing_zeros }}</span>
@@ -482,6 +490,34 @@
       const extraInputs = section.querySelectorAll('[data-extra-input]');
       const requiredOptionCount = Array.from(optionGroups).filter((group) => group.querySelector('[data-option-position]')).length;
       const buyNowButton = section.querySelector('[data-buy-now]');
+      const soldOutNotice = section.querySelector('[data-soldout-notice]');
+      const soldOutText = section.querySelector('[data-soldout-text]');
+      const productAvailable = variants.some((item) => item.available);
+
+      // Sold out: banner above the price. Whole product → product message;
+      // otherwise only when the chosen combination is unavailable.
+      const showSoldOut = (variantSoldOut) => {
+        if (!soldOutNotice) return;
+        const show = !productAvailable || variantSoldOut;
+        soldOutNotice.hidden = !show;
+        if (show && soldOutText) {
+          soldOutText.textContent = productAvailable
+            ? soldOutNotice.dataset.labelVariant
+            : soldOutNotice.dataset.labelProduct;
+        }
+      };
+
+      // Cross out any option value that has no available variant given the other choices.
+      const markUnavailable = (selected) => {
+        optionInputs.forEach((input) => {
+          const index = Number(input.dataset.optionPosition) - 1;
+          const candidate = selected.slice();
+          candidate[index] = input.value;
+          const available = variants.some((item) => item.available && item.options.every((value, i) => candidate[i] == null || value === candidate[i]));
+          const label = input.nextElementSibling;
+          if (label) label.classList.toggle('is-unavailable', !available);
+        });
+      };
 
       // Roast prompt: once a weight is picked, point the customer at whatever is still missing.
       const getMissingGroups = () => Array.from(optionGroups).filter((group) => !group.querySelector('input:checked'));
@@ -613,6 +649,8 @@
         }
 
         refreshHints();
+        markUnavailable(selected);
+        showSoldOut(false);
 
         if (selectedCount < requiredOptionCount || getMissingGroups().length > 0) {
           if (variantIdInput) variantIdInput.value = '';
@@ -632,6 +670,7 @@
         });
 
         if (!variant) {
+          showSoldOut(true);
           if (variantIdInput) variantIdInput.value = '';
           if (addButton) {
             addButton.disabled = true;
@@ -642,6 +681,7 @@
         }
 
         if (variantIdInput) variantIdInput.value = variant.id;
+        showSoldOut(!variant.available);
         if (buyNowButton) buyNowButton.disabled = !variant.available;
 
         if (addButton) {
@@ -821,6 +861,41 @@
     font-family: var(--font-mono--family);
     font-size: 9px;
     color: var(--color-mid);
+  }
+  .kc-product__soldout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #c8102e;
+    border-radius: var(--style-border-radius-inputs, 6px);
+    background: color-mix(in srgb, #c8102e 7%, #fff);
+    color: #8f0b21;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .kc-product__soldout[hidden] { display: none; }
+  .kc-product__soldout-badge {
+    flex: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #c8102e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .kc-pill.is-unavailable {
+    color: var(--color-mid);
+    text-decoration: line-through;
+    border-style: dashed;
+  }
+  .kc-product__option-input:checked + .kc-pill.is-unavailable {
+    background: color-mix(in srgb, #c8102e 12%, #fff);
+    border-color: #c8102e;
+    color: #8f0b21;
   }
   .kc-product__price-wrap {
     display: flex;

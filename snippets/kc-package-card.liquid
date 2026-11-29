@@ -140,7 +140,7 @@
   </div>
 
   {% if has_product %}
-    <a href="{{ pkg_url }}" class="kc-btn kc-btn--gold kc-pkg__btn{% unless product.available %} kc-pkg__btn--disabled{% endunless %}">{{ 'landing.ui.buy_short' | t }}</a>
+    <a href="{{ pkg_url }}" class="kc-btn kc-btn--gold kc-pkg__btn">{{ 'landing.ui.buy_short' | t }}</a>
   {% else %}
     <span class="kc-btn kc-btn--gold kc-pkg__btn">{{ 'landing.ui.buy_short' | t }}</span>
   {% endif %}
@@ -233,10 +233,6 @@
     font-size: 13px;
     width: 100%;
     padding: 7px 10px;
-  }
-  .kc-pkg__btn--disabled {
-    opacity: 0.55;
-    pointer-events: none;
   }
 
   @media (min-width: 750px) {

@@ -189,7 +189,6 @@
       "customer_screenshot": "Customer screenshot",
       "gallery_image": "Gallery image",
       "sale": "Sale",
-      "sold_out": "Sold out",
       "from_price": "From {{ price }}",
       "starting_from": "Starting from"
     }
@@ -209,6 +208,8 @@
     "quantity": "Quantity",
     "sold_out": "Sold out",
     "about_title": "About this coffee",
+    "sold_out_product": "This product is sold out right now — check back soon.",
+    "sold_out_variant": "This weight and roast is sold out. Try another option.",
     "spice": {
       "label": "Type",
       "plain": "Plain",
