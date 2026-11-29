@@ -14,8 +14,11 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "instagram_url": "https://instagram.com/",
-        "tiktok_url": "https://tiktok.com/"
+        "shop_menu": "",
+        "company_menu": "",
+        "support_menu": "",
+        "instagram_url": "https://www.instagram.com/kuchcoffee",
+        "tiktok_url": "https://www.tiktok.com/@kuchcoffee"
       }
     }
   },
