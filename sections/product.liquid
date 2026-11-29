@@ -13,7 +13,19 @@
   assign story_text = product.metafields.custom.origin_story.value | default: product.metafields.custom.origin_story
   assign story_image = product.metafields.custom.origin_image.value | default: product.metafields.custom.origin_image
 
-  if breadcrumb_group == blank and related_collection == blank and product.collections != blank
+  # Breadcrumb shows the product's own category (e.g. Turkish Coffee), not a
+  # merchandising list like Best Selling. Match the collection to the product type.
+  assign type_handle = product.type | handleize
+  if type_handle != blank
+    for product_collection in product.collections
+      if product_collection.handle == type_handle
+        assign breadcrumb_group = product_collection
+        break
+      endif
+    endfor
+  endif
+
+  if breadcrumb_group == blank and product.collections != blank
     assign breadcrumb_group = product.collections.first
   endif
 
@@ -72,6 +84,7 @@
 
   <div class="kc-product__split">
     <div class="kc-product__media-column">
+      <div class="kc-product__media-sticky">
       <div class="kc-product__media-main">
         {% if primary_media != blank %}
           <div data-product-main-image-wrap>
@@ -98,6 +111,7 @@
           {% endfor %}
       </div>
       {% endif %}
+      </div>
     </div>
 
     <div class="kc-product__details">
@@ -136,7 +150,6 @@
             {% assign option_label = option.name | downcase %}
             {% if kc_show_option %}
             {% assign kc_option_needed = false %}
-            {% if product_requires_selection and option_is_size == false %}{% assign kc_option_needed = true %}{% endif %}
             <fieldset class="kc-product__option-group{% if kc_option_needed %} is-needed{% endif %}" data-option-group>
               <legend class="kc-tag">{{ option.name }}</legend>
               <div class="kc-product__option-row">
@@ -148,8 +161,6 @@
                     name="option-{{ option.position }}"
                     value="{{ value | escape }}"
                     {% if product_requires_selection == false and option.selected_value == value %}
-                      checked
-                    {% elsif product_requires_selection and option_is_size and forloop.first %}
                       checked
                     {% endif %}
                     data-option-position="{{ option.position }}"
@@ -223,7 +234,7 @@
         </div>
 
         <div class="kc-product__actions">
-          <button type="submit" class="kc-btn kc-btn--gold kc-product__add" {% if product_requires_selection == false and current_variant.available == false %}disabled{% endif %} data-add-to-cart data-label-add="{{ 'product_page.add_to_cart' | t }}" data-label-sold-out="{{ 'product_page.sold_out' | t }}" data-label-adding="{{ 'product_page.adding' | t }}">
+          <button type="submit" class="kc-btn kc-btn--gold kc-product__add" {% if product_requires_selection or current_variant.available == false %}disabled{% endif %} data-add-to-cart data-label-add="{{ 'product_page.add_to_cart' | t }}" data-label-sold-out="{{ 'product_page.sold_out' | t }}" data-label-adding="{{ 'product_page.adding' | t }}">
             {% if current_variant.available %}
               {{ 'product_page.add_to_cart' | t }}
             {% else %}
@@ -250,7 +261,7 @@
         <button
           type="button"
           class="kc-btn kc-product__buy-now"
-          {% if product_requires_selection == false and current_variant.available == false %}disabled{% endif %}
+          {% if product_requires_selection or current_variant.available == false %}disabled{% endif %}
           data-buy-now
           data-locale="{{ request.locale.iso_code }}"
           data-label-buy="{{ 'product_page.buy_now' | t }}"
@@ -275,17 +286,7 @@
         </div>
       {% endform %}
       <style>
-        /* Roast prompt: highlight any option the customer still has to pick. */
-        .kc-product__option-group {
-          border-radius: var(--style-border-radius-inputs, 6px);
-          transition: background-color 200ms, box-shadow 200ms, padding 200ms;
-        }
-        .kc-product__option-group.is-needed {
-          padding: 10px 12px 12px;
-          margin-inline: -12px;
-          background: color-mix(in srgb, var(--color-gold) 9%, #fff);
-          box-shadow: inset 0 0 0 1px var(--color-gold);
-        }
+        /* Roast prompt: a small pill under any option the customer still has to pick. */
         .kc-product__option-group > legend { float: inline-start; width: 100%; padding: 0; }
         .kc-product__option-group > .kc-product__option-row { clear: both; }
         .kc-product__option-hint {
@@ -303,12 +304,7 @@
           line-height: 1.3;
         }
         .kc-product__option-hint[hidden] { display: none; }
-        .kc-product__option-group.is-attention { animation: kc-option-pulse 900ms ease-out 1; }
         .kc-product__option-group.is-attention .kc-product__option-hint { animation: kc-hint-pop 420ms cubic-bezier(.2, .9, .3, 1.4) 1; }
-        @keyframes kc-option-pulse {
-          0% { box-shadow: inset 0 0 0 1px var(--color-gold), 0 0 0 0 color-mix(in srgb, var(--color-gold) 50%, transparent); }
-          100% { box-shadow: inset 0 0 0 1px var(--color-gold), 0 0 0 12px transparent; }
-        }
         @keyframes kc-hint-pop {
           0% { transform: translateY(6px) scale(.9); opacity: 0; }
           100% { transform: none; opacity: 1; }
@@ -592,9 +588,10 @@
         if (selectedCount < requiredOptionCount) {
           if (variantIdInput) variantIdInput.value = '';
 
-          if (buyNowButton) buyNowButton.disabled = false;
+          // Keep both buttons dimmed until weight and roast (every option) are chosen.
+          if (buyNowButton) buyNowButton.disabled = true;
           if (addButton) {
-            addButton.disabled = false;
+            addButton.disabled = true;
             addButton.textContent = addButton.dataset.labelAdd;
           }
 
@@ -1090,10 +1087,9 @@
       grid-template-columns: minmax(300px, 36vw) minmax(0, 1fr);
       min-height: 620px;
     }
-    .kc-product__media-column {
+    .kc-product__media-sticky {
       position: sticky;
       top: 56px;
-      align-self: start;
     }
     .kc-product__details {
       padding: 26px 32px;
