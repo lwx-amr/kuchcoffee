@@ -233,17 +233,15 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 /* Card variant sits just inside the media; use smaller offset. */
 .kc-fav--card { top: 8px; right: 8px; width: 24px; height: 24px; }
 
-/* Full-bleed section backgrounds (search + about pages).
+/* Full-bleed section backgrounds (search page).
    .shopify-section constrains children to the page column, which leaves
    body-coloured bands at the viewport edges on wide screens. Paint the
    section's root background on the wrapper so it reaches the edges, and
    stretch the inner ink hero band horizontally with the shadow/clip trick. */
-.shopify-section:has(> .kc-search),
-.shopify-section:has(> .kc-about) {
+.shopify-section:has(> .kc-search) {
   background: #fff;
 }
-.kc-search__hero,
-.kc-about__hero {
+.kc-search__hero {
   box-shadow: 0 0 0 100vmax var(--color-ink);
   clip-path: inset(0 -100vmax);
 }
