@@ -1,7 +1,7 @@
 {
   "general": {
     "404": "Not found",
-    "about": "About",
+    "about": "Our Story",
     "article": "Article",
     "block": "Block",
     "blog": "Blog",
@@ -39,7 +39,7 @@
   },
   "labels": {
     "alignment": "Alignment",
-    "about_url": "About URL",
+    "about_url": "Our Story URL",
     "contact_body": "Contact text",
     "contact_eyebrow": "Contact eyebrow",
     "contact_heading": "Contact heading",
@@ -92,7 +92,7 @@
     "display_font": "Used for headlines, nav, and body. Wireframe default: Caveat.",
     "mono_font": "Used for labels, prices, and metadata. Wireframe default: Space Mono.",
     "shop_menu": "Appears in the navbar dropdown. Use '──────' as a link title to render a divider.",
-    "top_menu": "Top-level nav links shown next to the Shop dropdown (e.g. Bundles, About)."
+    "top_menu": "Top-level nav links shown next to the Shop dropdown (e.g. Bundles, Our Story)."
   },
   "options": {
     "alignment": {

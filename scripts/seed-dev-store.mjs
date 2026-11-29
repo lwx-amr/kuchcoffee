@@ -30,7 +30,7 @@ const COLLECTIONS = [
 ];
 
 const PAGES = [
-  { title: 'About', handle: 'about', templateSuffix: 'about' },
+  { title: 'Our Story', handle: 'about', templateSuffix: 'about' },
   { title: 'Categories', handle: 'categories', templateSuffix: 'categories' },
   { title: 'Favourites', handle: 'favourites', templateSuffix: 'favourites' },
 ];
@@ -203,7 +203,7 @@ function seedMenus() {
     {
       handle: 'kc-company',
       title: 'Company',
-      items: aboutPage ? [{ title: 'About', type: 'PAGE', resourceId: aboutPage.id }] : [],
+      items: aboutPage ? [{ title: 'Our Story', type: 'PAGE', resourceId: aboutPage.id }] : [],
     },
   ];
   const existing = gql('{ menus(first: 50) { nodes { handle } } }').menus.nodes.map((m) => m.handle);
