@@ -12,7 +12,6 @@
     "main": {
       "type": "landing-ritual",
       "settings": {
-        "story_url": "",
         "best_selling_collection": "best-selling",
         "espresso_collection": "espresso-beans",
         "single_origin_collection": "single-origin",

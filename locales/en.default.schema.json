@@ -2,6 +2,7 @@
   "general": {
     "404": "Not found",
     "about": "Our Story",
+    "announcement_bar": "Announcement bar",
     "article": "Article",
     "block": "Block",
     "blog": "Blog",
@@ -39,6 +40,8 @@
   },
   "labels": {
     "alignment": "Alignment",
+    "announcement_message": "Message",
+    "show_announcement": "Show announcement bar",
     "about_url": "Our Story URL",
     "contact_body": "Contact text",
     "contact_eyebrow": "Contact eyebrow",
@@ -86,6 +89,7 @@
     "top_menu": "Top-level menu"
   },
   "info": {
+    "announcement_message": "Leave empty to use the translated default (free shipping over 1,200 EGP).",
     "color_cream": "Page background and light surfaces.",
     "color_gold": "Primary accent. Used sparingly for CTAs, prices, and brand marks.",
     "color_ink": "Dark text and dark surfaces (hero, footer).",

@@ -78,6 +78,10 @@
   "collections": {
     "title": "Collections"
   },
+  "announcement": {
+    "label": "Announcement",
+    "free_shipping": "Free shipping on orders over 1,200 EGP"
+  },
   "general": {
     "about": "Our Story",
     "menu": "Menu",
@@ -130,9 +134,7 @@
       "title_line_1": "Coffee",
       "title_line_2": "is a",
       "title_line_3": "Ritual.",
-      "body": "Turkish coffee, espresso beans, single origin roasts, and precision equipment for every daily brew.",
-      "primary_cta": "Shop now",
-      "secondary_cta": "Our story"
+      "body": "Turkish coffee, espresso beans, single origin roasts, and precision equipment for every daily brew."
     },
     "collections": {
       "best_selling": "Best selling",
@@ -150,7 +152,7 @@
       "add_bundle": "Add bundle"
     },
     "trust": {
-      "shipping": "Free shipping\nover 1,200 EGP",
+      "delivery": "Delivery\nin 24 hours",
       "roasted": "Freshly\nroasted",
       "specialty": "Specialty\ngrade",
       "checkout": "Secure\ncheckout"
@@ -207,11 +209,14 @@
     "quantity": "Quantity",
     "sold_out": "Sold out",
     "about_title": "About this coffee",
+    "perks": {
+      "delivery": "Delivered within 24 hours",
+      "fresh_ground": "Freshly ground right before your order ships"
+    },
     "reviews_title": "Reviews",
     "write_review": "Write one →",
     "related_title": "You may also like",
     "trust": {
-      "shipping": "Free shipping over 1,200 EGP",
       "roasted": "Roasted fresh weekly",
       "guarantee": "30-day guarantee"
     },

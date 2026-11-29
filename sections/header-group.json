@@ -18,9 +18,17 @@
         "shop_menu": "kc-shop",
         "about_url": ""
       }
+    },
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "enabled": true,
+        "message": ""
+      }
     }
   },
   "order": [
-    "header"
+    "header",
+    "announcement"
   ]
 }

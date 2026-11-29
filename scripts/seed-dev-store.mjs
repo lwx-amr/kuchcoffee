@@ -20,10 +20,10 @@ const CSV_FILES = ['docs/kuchcoffee-products-import.csv', 'docs/kuchcoffee-flavo
 const BADGE_TAGS = ['Best Seller', 'New', 'Popular', 'Most Popular', 'Best Value'];
 
 const COLLECTIONS = [
+  { title: 'Turkish Coffee', handle: 'turkish-coffee', column: 'TYPE', condition: 'Turkish Coffee' },
   { title: 'Best Selling', handle: 'best-selling', column: 'TAG', condition: 'best-selling' },
   { title: 'Espresso Beans', handle: 'espresso-beans', column: 'TYPE', condition: 'Espresso Beans' },
   { title: 'Single Origin', handle: 'single-origin', column: 'TYPE', condition: 'Single Origin' },
-  { title: 'Turkish Coffee', handle: 'turkish-coffee', column: 'TYPE', condition: 'Turkish Coffee' },
   { title: 'Flavored Coffee', handle: 'flavored-coffee', column: 'TYPE', condition: 'Flavored Coffee' },
   { title: 'Equipment', handle: 'equipment', column: 'TYPE', condition: 'Equipment' },
   { title: 'Bundles', handle: 'bundles', column: 'TYPE', condition: 'Package' },
@@ -35,7 +35,7 @@ const PAGES = [
   { title: 'Favourites', handle: 'favourites', templateSuffix: 'favourites' },
 ];
 
-const SHOP_LINKS = ['best-selling', 'espresso-beans', 'single-origin', 'turkish-coffee', 'flavored-coffee', 'equipment', 'bundles'];
+const SHOP_LINKS = ['turkish-coffee', 'best-selling', 'espresso-beans', 'single-origin', 'flavored-coffee', 'equipment', 'bundles'];
 
 function parseCsv(text) {
   const rows = [];
